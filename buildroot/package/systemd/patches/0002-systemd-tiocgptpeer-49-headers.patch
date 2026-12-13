@@ -1,0 +1,23 @@
+Define TIOCGPTPEER when kernel headers predate 4.13
+
+systemd 257 uses TIOCGPTPEER unconditionally in terminal-util.c.
+The constant arrived in kernel 4.13, so it is missing from the 4.9
+headers Vector builds against. Define it locally (asm-generic
+ioctl number 0x5416); pty_open_peer_racefree() already handles
+EOPNOTSUPP/EINVAL, which is what a 4.9 kernel returns.
+
+--- a/src/basic/terminal-util.c
++++ b/src/basic/terminal-util.c
+@@ -13,6 +13,12 @@
+ #include <stdlib.h>
+ #include <sys/inotify.h>
+ #include <sys/ioctl.h>
++
++/* TIOCGPTPEER(4.13) is not in the 4.9 kernel headers; the ioctl simply
++ * returns ENOTTY/EINVAL at runtime if the running kernel lacks it. */
++#ifndef TIOCGPTPEER
++#define TIOCGPTPEER _IO('T', 0x16)
++#endif
+ #include <sys/sysmacros.h>
+ #include <sys/time.h>
+ #include <sys/types.h>
