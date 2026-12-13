@@ -133,7 +133,9 @@ define WIREOS_VICTOR_INSTALL_TARGET_CMDS
 	find $(TARGET_DIR)/anki/bin -name '*.full' -delete
 	# install.sh copied only lib/*.so* (top level); the build tree's lib/
 	# also holds CMakeFiles/*.o/*.full intermediates that must not ship.
-	find $(WIREOS_VICTOR_SITE)/_build/vicos/Release/lib -maxdepth 1 -name '*.so*' ! -name '*.full' -exec cp -a {} $(TARGET_DIR)/anki/lib/ \;
+	# The unversioned libcivetweb.so/libhdr_histogram.so symlinks are
+	# skipped too: the reference /anki/lib has only the versioned names.
+	find $(WIREOS_VICTOR_SITE)/_build/vicos/Release/lib -maxdepth 1 -name '*.so*' ! -name '*.full' ! -name 'libcivetweb.so' ! -name 'libhdr_histogram.so' -exec cp -a {} $(TARGET_DIR)/anki/lib/ \;
 	cp -a $(WIREOS_VICTOR_SITE)/_build/vicos/Release/etc $(TARGET_DIR)/anki/etc
 	cp -a $(WIREOS_VICTOR_SITE)/_build/vicos/Release/data $(TARGET_DIR)/anki/data
 	find $(TARGET_DIR)/anki -type d -exec chmod u=rwX,go=rX {} +
