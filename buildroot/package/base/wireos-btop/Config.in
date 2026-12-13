@@ -1,7 +1,7 @@
 config BR2_PACKAGE_WIREOS_BTOP
 	bool "wireos-btop"
-	depends on BR2_TOOLCHAIN_HAS_CXX
 	depends on BR2_USE_WCHAR
+	depends on BR2_TOOLCHAIN_BUILDROOT_CXX
 	select BR2_PACKAGE_NCURSES
 	help
 	  btop resource monitor (the reference image ships btop 1.4.6,
