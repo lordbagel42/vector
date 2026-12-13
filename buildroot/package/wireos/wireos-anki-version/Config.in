@@ -1,4 +1,0 @@
-config BR2_PACKAGE_WIREOS_ANKI_VERSION
-	bool "anki-version (/etc/os-version files)"
-	help
-	  See the wireos area row in docs/buildroot-port/plan.md.
