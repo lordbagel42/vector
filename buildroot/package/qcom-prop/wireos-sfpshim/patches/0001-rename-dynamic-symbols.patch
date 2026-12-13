@@ -1,0 +1,93 @@
+--- a/src/patchelf.cc
++++ b/src/patchelf.cc
+@@ -21,6 +21,7 @@
+ #include <map>
+ #include <memory>
+ #include <set>
++#include <fstream>
+ #include <sstream>
+ #include <stdexcept>
+ #include <string>
+@@ -264,6 +265,8 @@
+ 
+     void clearSymbolVersions(const std::set<std::string> & syms);
+ 
++    void renameDynamicSymbols(const std::map<std::string, std::string> & renames);
++
+ private:
+ 
+     /* Convert an integer in big or little endian representation (as
+@@ -1850,6 +1853,35 @@
+     changed = true;
+ }
+ 
++
++template<ElfFileParams>
++void ElfFile<ElfFileParamNames>::renameDynamicSymbols(const std::map<std::string, std::string> & renames)
++{
++    if (renames.empty()) return;
++
++    auto shdrDynStr = findSection(".dynstr");
++    auto shdrDynsym = findSection(".dynsym");
++    auto strTab = (char *)contents + rdi(shdrDynStr.sh_offset);
++    auto dynsyms = (Elf_Sym *)(contents + rdi(shdrDynsym.sh_offset));
++    size_t count = rdi(shdrDynsym.sh_size) / sizeof(Elf_Sym);
++
++    unsigned int dynStrAddedBytes = 0;
++    for (size_t i = 0; i < count; i++) {
++        auto dynsym = dynsyms[i];
++        auto name = strTab + rdi(dynsym.st_name);
++        auto it = renames.find(name);
++        if (it != renames.end() && name != it->second) {
++            debug("renaming dynamic symbol '%s' to '%s'\n", name, it->second.c_str());
++            std::string & newDynStr = replaceSection(".dynstr",
++                rdi(shdrDynStr.sh_size) + it->second.size() + 1 + dynStrAddedBytes);
++            setSubstr(newDynStr, rdi(shdrDynStr.sh_size) + dynStrAddedBytes, it->second + '\0');
++            wri(dynsyms[i].st_name, rdi(shdrDynStr.sh_size) + dynStrAddedBytes);
++            dynStrAddedBytes += it->second.size() + 1;
++            changed = true;
++        }
++    }
++}
++
+ static bool printInterpreter = false;
+ static bool printSoname = false;
+ static bool setSoname = false;
+@@ -1868,6 +1900,7 @@
+ static std::map<std::string, std::string> neededLibsToReplace;
+ static std::set<std::string> neededLibsToAdd;
+ static std::set<std::string> symbolsToClearVersion;
++static std::map<std::string, std::string> symbolsToRename;
+ static bool printNeeded = false;
+ static bool noDefaultLib = false;
+ 
+@@ -1902,6 +1935,7 @@
+ 
+     if (printNeeded) elfFile.printNeededLibs();
+ 
++    elfFile.renameDynamicSymbols(symbolsToRename);
+     elfFile.removeNeeded(neededLibsToRemove);
+     elfFile.replaceNeeded(neededLibsToReplace);
+     elfFile.addNeeded(neededLibsToAdd);
+@@ -1961,6 +1995,7 @@
+   [--print-needed]\n\
+   [--no-default-lib]\n\
+   [--clear-symbol-version SYMBOL]\n\
++  [--rename-dynamic-symbols FILE]\n\
+   [--output FILE]\n\
+   [--debug]\n\
+   [--version]\n\
+@@ -2069,6 +2104,13 @@
+             if (++i == argc) error("missing argument");
+             symbolsToClearVersion.insert(argv[i]);
+         }
++        else if (arg == "--rename-dynamic-symbols") {
++            if (++i == argc) error("missing argument");
++            std::ifstream file(argv[i]);
++            if (!file) error(std::string("cannot open ") + argv[i]);
++            std::string oldName, newName;
++            while (file >> oldName >> newName) symbolsToRename[oldName] = newName;
++        }
+         else if (arg == "--output") {
+             if (++i == argc) error("missing argument");
+             outputFileName = argv[i];

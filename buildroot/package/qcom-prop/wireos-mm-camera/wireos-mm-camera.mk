@@ -1,7 +1,9 @@
 # mm-camera prebuilts + camera services. Port of
 # meta-qcom-prop/recipes-hal-camera/mm-camera/mm-camera.bb (qprebuilt+sfpshim).
-# Like the recipe: drop libshimcsu.so from the tarball (sfpshim installs its
-# own; mm-anki-camera-wrapper preloads /usr/lib/libshimcsu.so), drop .la.
+# The tarball's libshimcsu.so matches the shim's; keep the shim's copy
+# (mm-anki-camera-wrapper preloads /usr/lib/libshimcsu.so). Delete the
+# tarball copy with the staging one (sfpshim installs libs to staging),
+# drop .la. Order-independent.
 # Units come from meta-vicos extra-conf in Yocto; here mm-camera owns them
 # (see reference: /usr/lib/systemd/system/mm-*.service, enabled in
 # multi-user.target.wants) so wireos/extra-conf does not duplicate them.
@@ -13,11 +15,12 @@ WIREOS_MM_CAMERA_DEPENDENCIES = wireos-sfpshim host-patchelf
 
 define WIREOS_MM_CAMERA_INSTALL_TARGET_CMDS
 	tar --no-same-owner -xjf $(@D)/mm-camera-binaries.tar -C $(TARGET_DIR)
-	rm -f $(TARGET_DIR)/usr/lib/libshimcsu.so $(TARGET_DIR)/usr/lib/*.la
-	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	rm -f $(TARGET_DIR)/usr/lib/*.la
+	$(INSTALL) -m 0755 $(STAGING_DIR)/usr/lib/libshimcsu.so $(TARGET_DIR)/usr/lib/libshimcsu.so
+	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib
-	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
 endef

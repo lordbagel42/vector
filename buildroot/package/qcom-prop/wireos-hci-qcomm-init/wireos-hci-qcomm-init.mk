@@ -20,10 +20,10 @@ define WIREOS_HCI_QCOMM_INIT_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/usr/bin/wcnssfilter $(TARGET_DIR)/usr/bin/
 	$(INSTALL) -m 0755 $(@D)/usr/lib/libbtnv.so.0.0.0 $(TARGET_DIR)/usr/lib/
 	ln -sf libbtnv.so.0.0.0 $(TARGET_DIR)/usr/lib/libbtnv.so.0
-	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
-	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib
 	ln -sf libbtnv.so.0.0.0 $(TARGET_DIR)/usr/lib/libbtnv.so.0

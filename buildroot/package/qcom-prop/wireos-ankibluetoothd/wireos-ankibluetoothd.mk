@@ -28,7 +28,7 @@ define WIREOS_ANKIBLUETOOTHD_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 $(WIREOS_SRC)/poky/victor/meta-qcom-prop/recipes-hal-ble/ankibluetoothd/ankibluetoothd/smd23.rules \
 		$(TARGET_DIR)/etc/udev/rules.d/
 	chmod 0750 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
-	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
 	chmod 0750 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
