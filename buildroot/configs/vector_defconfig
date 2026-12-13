@@ -35,3 +35,7 @@ BR2_LINUX_KERNEL_INTREE_DTS_NAME="qcom/apq8009-robot-anki-vector"
 BR2_PACKAGE_HOST_MKBOOTIMG=y
 BR2_PACKAGE_HOST_LIBSPARSE=y
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_WIREOS_PATH)/board/vector/post-image.sh"
+
+# Per-package patches that do not belong to Buildroot itself (for
+# example the patchelf --rename-dynamic-symbols backport sfpshim needs).
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_WIREOS_PATH)/patches"

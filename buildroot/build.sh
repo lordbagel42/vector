@@ -23,4 +23,13 @@ if [ ! -f "$BR_OUTPUT/.config" ] || [ -n "${RECONFIGURE:-}" ]; then
   cat "$HERE/configs/vector_defconfig" "$HERE"/configs/fragments/*.config > "$BR_OUTPUT/merged_defconfig"
   make -C "$BR_SRC" O="$BR_OUTPUT" BR2_EXTERNAL="$HERE" BR2_DEFCONFIG="$BR_OUTPUT/merged_defconfig" defconfig
 fi
+# `build.sh defconfig` would run a plain `defconfig`, which resets
+# .config to Buildroot's default defconfig and wipes the fragments
+# merged above. Strip a literal "defconfig" target (we already ran
+# defconfig with BR2_DEFCONFIG when configuring).
+ARGS=()
+for a in "$@"; do
+  [ "$a" = "defconfig" ] || ARGS+=("$a")
+done
+set -- "${ARGS[@]}"
 make -C "$BR_SRC" O="$BR_OUTPUT" BR2_EXTERNAL="$HERE" "$@"
