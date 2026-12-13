@@ -11,9 +11,23 @@ WIREOS_VICTOR_LICENSE = Anki-Inc.-Proprietary
 # Victor keeps its own build (build-victor.sh + vicos-sdk Clang), exactly as
 # victor.bb did: it downloads its toolchain into the build tree, so this
 # recipe needs network on the build host and the EXTERNALS submodule.
-# Buildroot's own toolchain is not used for /anki. install.sh needs rsync
-# on the host (a Buildroot host prerequisite, not a package_build dependency
-# here since this tree has no host-rsync package enabled).
+# Buildroot's own toolchain is not used for /anki. victor's scripts run in
+# a scrubbed env (below) with $(HOST_DIR)/bin first on PATH, so host tools
+# come from Buildroot packages, not whatever the build machine has in
+# /usr/bin: ninja + python3 are checked by fetch-build-deps.linux.sh;
+# cmake is installed by build-victor.sh itself (ankibuild) but Buildroot's
+# host-cmake satisfies it when present and is far cheaper than a download;
+# git (rev-parse --show-toplevel) and wget (SDK, Go, protoc, UPX downloads)
+# have no Buildroot host package, so they stay host prerequisites below;
+# rsync is used by install.sh but Buildroot's rsync package has no host
+# variant either, so rsync is a host prerequisite too. curl is only used
+# by ankibuild's GitHub helper, which the release build does not reach.
+# Still host prerequisites (Buildroot has no host package for these):
+# bash, git, wget, rsync, curl if ankibuild's GitHub helper is reached,
+# coreutils (env, dirname, basename, mkdir, cp, rm, chmod, tar, gzip,
+# unzip). gcc/g++ are not needed (the SDK Clang is used). And network
+# access on first build to fetch the SDK and tools into $(BASE_DIR)/anki-deps.
+WIREOS_VICTOR_DEPENDENCIES = host-ninja host-cmake host-python3
 
 # Users and groups from victor.bb. Android AIDs: anki 2901, robot 2902,
 # engine 2903, bluetooth 2904, ankinet 2905, cloud 888, camera 2907,
@@ -87,7 +101,10 @@ endef
 # survives `make wireos-victor-rebuild`.
 # The Yocto recipe ran the build with a scrubbed environment (run_victor);
 # do the same here so Buildroot's TARGET_* variables cannot leak in.
-# Dev release variant, matching the reference dev image.
+# Dev release variant, matching the reference dev image. CMAKE_MAKE_PROGRAM
+# is pinned because CMake caches the ninja path it finds at first configure
+# (/usr/bin/ninja on a typical host); without it a rebuild on a machine
+# without /usr/bin/ninja fails in the generator step.
 # build-victor.sh derives paths from `git rev-parse --show-toplevel`, so
 # it must run in the real submodule checkout, not Buildroot's copied
 # build dir (which has no .git and would resolve to the superproject).
@@ -97,12 +114,12 @@ define WIREOS_VICTOR_BUILD_CMDS
 		test -d $(WIREOS_VICTOR_SITE)/EXTERNALS/animation-assets || \
 		{ echo "wireos-victor: EXTERNALS submodule missing; run: git -C wire-os/anki/victor submodule update --init EXTERNALS"; exit 1; }
 	mkdir -p $(BASE_DIR)/anki-deps
-	env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
-		bash -c 'cd $(WIREOS_VICTOR_SITE) && ./project/victor/scripts/victor_build_release.sh'
+	env -i PATH=$(HOST_DIR)/bin:/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
+		bash -c 'cd $(WIREOS_VICTOR_SITE) && CMAKE_MAKE_PROGRAM=$(HOST_DIR)/bin/ninja ./project/victor/scripts/victor_build_release.sh'
 endef
 
 define WIREOS_VICTOR_INSTALL_TARGET_CMDS
-	env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
+	env -i PATH=$(HOST_DIR)/bin:/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
 		bash -c 'cd $(WIREOS_VICTOR_SITE) && ./project/victor/scripts/install.sh $(WIREOS_VICTOR_SITE)/_build/vicos/Release $(TARGET_DIR)'
 	# The LLVM C++ runtime ships in /usr/lib (victor.bb do_install); the
 	# binaries in /anki link against it there.
