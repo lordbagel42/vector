@@ -23,7 +23,10 @@ define WIREOS_SSH_OVERRIDES_INSTALL_TARGET_CMDS
 	done
 	$(INSTALL) -m 0600 $(WIREOS_SRC)/poky/victor/meta-qcom/recipes-connectivity/openssh/files/ssh_root_key.pub $(TARGET_DIR)/etc/ssh/authorized_keys
 	# sshd_config edits from the bbappend (applied to the file
-	# Buildroot's openssh installed).
+	# Buildroot's openssh installed). Guard against a stale
+	# openssh target-installed stamp in a resumed tree.
+	[ -f $(TARGET_DIR)/etc/ssh/sshd_config ] || $(INSTALL) -D -m 0600 $(OPENSSH_DIR)/sshd_config $(TARGET_DIR)/etc/ssh/sshd_config
+	[ -f $(TARGET_DIR)/etc/ssh/ssh_config ] || $(INSTALL) -D -m 0644 $(OPENSSH_DIR)/ssh_config $(TARGET_DIR)/etc/ssh/ssh_config
 	sed -i -e 's:^#\?PermitRootLogin .*:PermitRootLogin yes:' $(TARGET_DIR)/etc/ssh/sshd_config
 	grep -q '^PermitRootLogin yes' $(TARGET_DIR)/etc/ssh/sshd_config || printf 'PermitRootLogin yes\n' >> $(TARGET_DIR)/etc/ssh/sshd_config
 	sed -i -e 's:#PasswordAuthentication yes:PasswordAuthentication no:' $(TARGET_DIR)/etc/ssh/sshd_config
