@@ -1,0 +1,12 @@
+WIREOS_LIBHARDWARE_VERSION = 0.0.1
+WIREOS_LIBHARDWARE_SITE = $(WIREOS_SRC)/hardware/libhardware
+WIREOS_LIBHARDWARE_SITE_METHOD = local
+WIREOS_LIBHARDWARE_LICENSE = Apache-2.0
+WIREOS_LIBHARDWARE_SUBDIR = .
+WIREOS_LIBHARDWARE_AUTORECONF = YES
+WIREOS_LIBHARDWARE_INSTALL_STAGING = YES
+WIREOS_LIBHARDWARE_DEPENDENCIES = libcutils liblog wireos-system-core host-pkgconf
+WIREOS_LIBHARDWARE_CFLAGS = -fno-strict-aliasing -fno-tree-vectorize
+WIREOS_LIBHARDWARE_CXXFLAGS = -fno-strict-aliasing -fno-tree-vectorize
+
+$(eval $(autotools-package))

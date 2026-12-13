@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_BT_PROPERTY
+	bool "bt-property"
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_LIBLOG

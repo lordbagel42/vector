@@ -19,4 +19,10 @@ source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-start-scripts-firmware-
 source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-start-scripts-userfs-reset/Config.in"
 source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-emr-cat/Config.in"
 source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-securemsm-noship/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libaudioutils/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libhardware/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libbtnv/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libbt-vendor/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-fluoride/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-bt-property/Config.in"
 endmenu

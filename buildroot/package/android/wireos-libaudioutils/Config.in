@@ -1,0 +1,2 @@
+config BR2_PACKAGE_WIREOS_LIBAUDIOUTILS
+	bool "libaudioutils (Android audio utils)"
