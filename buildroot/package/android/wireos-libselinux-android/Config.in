@@ -1,0 +1,3 @@
+config BR2_PACKAGE_WIREOS_LIBSELINUX_ANDROID
+	bool "libselinux (Android)"
+	select BR2_PACKAGE_PCRE

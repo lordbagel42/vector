@@ -1,0 +1,3 @@
+config BR2_PACKAGE_WIREOS_LIBBASE
+	bool "libbase (Android)"
+	select BR2_PACKAGE_LIBCUTILS

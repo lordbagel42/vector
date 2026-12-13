@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_LIBSYNC
+	bool "libsync (Android)"
+	select BR2_PACKAGE_LIBLOG
+	select BR2_PACKAGE_LIBGLIB2

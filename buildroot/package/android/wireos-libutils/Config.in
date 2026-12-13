@@ -1,0 +1,3 @@
+config BR2_PACKAGE_WIREOS_LIBUTILS
+	bool "libutils (Android)"
+	select BR2_PACKAGE_WIREOS_SAFE_IOP

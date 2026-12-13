@@ -1,0 +1,2 @@
+config BR2_PACKAGE_WIREOS_SAFE_IOP
+	bool "safe-iop (Android)"

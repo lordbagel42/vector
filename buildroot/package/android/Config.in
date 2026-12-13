@@ -2,4 +2,12 @@
 menu "Android / Qualcomm open userspace"
 source "$BR2_EXTERNAL_WIREOS_PATH/package/android/liblog/Config.in"
 source "$BR2_EXTERNAL_WIREOS_PATH/package/android/libcutils/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libutils/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libbase/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libmincrypt/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libsync/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-safe-iop/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libunwindandroid/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libsparse/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libselinux-android/Config.in"
 endmenu
