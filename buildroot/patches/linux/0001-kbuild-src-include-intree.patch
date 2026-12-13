@@ -1,0 +1,24 @@
+kbuild: add -I$(src) for in-tree builds so CAF <> includes resolve
+
+Several CAF drivers in this tree include their own headers with
+angle brackets (e.g. <btfm_slim.h>, <lpm-workarounds.h>). In 4.9,
+scripts/Makefile.lib only adds -I$(srctree)/$(src) -I$(obj) when
+KBUILD_SRC is set (out-of-tree builds, as Yocto does). Buildroot
+builds in-tree, so those includes fail. Add -I$(src) to __c_flags
+in the in-tree branch as well.
+
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -146,7 +146,11 @@
+ # of -Idir to -I$(srctree)/dir except for absolute paths (starting with '/').
+ 
+ ifeq ($(KBUILD_SRC),)
+-__c_flags	= $(_c_flags)
++# Buildroot builds in-tree. CAF drivers in this tree include their own
++# headers with <> (e.g. <btfm_slim.h>, <lpm-workarounds.h>), which only
++# resolves when the per-directory -I$(src) below is added, as it is for
++# out-of-tree builds. Add it here too; -I. is a no-op for the rest.
++__c_flags	= -I$(src) $(_c_flags)
+ __a_flags	= $(_a_flags)
+ __cpp_flags     = $(_cpp_flags)
+ else
