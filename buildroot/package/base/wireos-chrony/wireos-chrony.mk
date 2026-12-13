@@ -15,8 +15,8 @@ define WIREOS_CHRONY_INSTALL_TARGET_CMDS
 	if [ -f $(TARGET_DIR)/usr/lib/systemd/system/chrony.service ]; then \
 		mv $(TARGET_DIR)/usr/lib/systemd/system/chrony.service $(TARGET_DIR)/usr/lib/systemd/system/chronyd.service; \
 	fi
-	printf 'd /var/lib/chrony 0755 chrony chrony -\n' > $(TARGET_DIR)/etc/tmpfiles.d/chronyd.conf.tmp
 	mkdir -p $(TARGET_DIR)/etc/tmpfiles.d
+	printf 'd /var/lib/chrony 0755 chrony chrony -\n' > $(TARGET_DIR)/etc/tmpfiles.d/chronyd.conf.tmp
 	mv $(TARGET_DIR)/etc/tmpfiles.d/chronyd.conf.tmp $(TARGET_DIR)/etc/tmpfiles.d/chronyd.conf
 	mkdir -p $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
 	rm -f $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/chrony.service

@@ -25,6 +25,10 @@ define WIREOS_BASE_FILES_INSTALL_TARGET_CMDS
 		$(TARGET_DIR)/mnt \
 		$(TARGET_DIR)/media/ram \
 		$(TARGET_DIR)/var/volatile
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/var
+	# The skeleton does not create /root; the overlay that also
+	# carries root/.config is applied after all packages.
+	$(INSTALL) -d -m 0700 $(TARGET_DIR)/root
 	ln -sf volatile/log $(TARGET_DIR)/var/log
 	ln -sf volatile/tmp $(TARGET_DIR)/var/tmp
 	ln -sf /data/.config $(TARGET_DIR)/root/.config
