@@ -3,10 +3,10 @@
 # Usage: sfpshim-patch.sh <staging-dir> <destdir>
 # $1 holds rename.map (staging usr/share/sfpshim); $2 is patched in place.
 # READELF defaults to ${CROSS_COMPILE}readelf; PATCHELF defaults to patchelf.
-# Yocto uses patchelf 0.18 --rename-dynamic-symbols; Buildroot ships 0.13, so
-# wireos-sfpshim carries a backport patch (patches/0001-...) applied to
-# host-patchelf. objcopy --redefine-syms does not rename .dynsym entries in
-# stripped shared libraries, so it cannot be used here.
+# Yocto uses patchelf 0.18 --rename-dynamic-symbols; Buildroot ships 0.13,
+# backported globally in buildroot/patches/patchelf/. objcopy
+# --redefine-syms does not rename .dynsym entries in stripped shared
+# libraries, so it cannot be used here.
 set -eu
 SFPSHIM_DIR=$1; D=$2
 READELF=${READELF:-${CROSS_COMPILE}readelf}

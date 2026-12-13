@@ -7,17 +7,10 @@ WIREOS_SFPSHIM_SITE = $(WIREOS_SRC)/poky/victor/meta-qcom-prop/recipes-hal/sfpsh
 WIREOS_SFPSHIM_SITE_METHOD = local
 
 # host-patchelf 0.13 lacks --rename-dynamic-symbols (Yocto uses 0.18);
-# patches/0001 backports it so blobs get real __sfp_* imports.
+# buildroot/patches/patchelf/0001 backports it globally, so blobs here
+# get real __sfp_* imports. See foundation's BR2_GLOBAL_PATCH_DIR wiring.
 WIREOS_SFPSHIM_DEPENDENCIES = host-patchelf
 WIREOS_SFPSHIM_INSTALL_STAGING = YES
-
-# Apply the --rename-dynamic-symbols backport to host-patchelf and rebuild it
-# in place. Idempotent: a marker in the host build dir records application,
-# so a clean host-patchelf rebuild is patched again on next sfpshim build.
-define WIREOS_SFPSHIM_PRE_BUILD_CMDS
-	if [ ! -f $(BUILD_DIR)/host-patchelf-0.13/.wireos-rename-patch ] && 	   ! $(HOST_DIR)/bin/patchelf --help 2>&1 | grep -q rename-dynamic-symbols; then 		patch -d $(BUILD_DIR)/host-patchelf-0.13 -p1 < 			$(WIREOS_SFPSHIM_PKGDIR)/patches/0001-rename-dynamic-symbols.patch && 		$(MAKE) -C $(BUILD_DIR)/host-patchelf-0.13/src -j$(PARALLEL_JOBS) && 		$(INSTALL) -m 0755 $(BUILD_DIR)/host-patchelf-0.13/src/patchelf $(HOST_DIR)/bin/patchelf && 		touch $(BUILD_DIR)/host-patchelf-0.13/.wireos-rename-patch; 	fi
-endef
-WIREOS_SFPSHIM_PRE_BUILD_HOOKS += WIREOS_SFPSHIM_PRE_BUILD_CMDS
 
 define WIREOS_SFPSHIM_BUILD_CMDS
 	$(TARGET_CC) $(TARGET_CFLAGS) -fPIC -c $(@D)/sfpshim.c -o $(@D)/sfpshim.o
