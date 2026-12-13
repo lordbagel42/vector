@@ -6,9 +6,12 @@
 # Built the way wlan-opensource_git.bb builds it: the Prima Makefile
 # invokes the kernel build with CONFIG_PRONTO_WLAN=m, KERNEL_BUILD=0 and
 # WLAN_DIR pointing at the Prima tree. The kernel tree is the foundation
-# linux-msm package's prepared build dir (BR2_PACKAGE_WIREOS_LINUX); the
-# module lands in /lib/modules/<kernel>/extra/wlan.ko, matching the
-# reference image.
+# linux package's prepared build dir (LINUX_BUILDDIR, from the local
+# wire-os/kernel/msm-4.9 tree once foundation sets
+# LINUX_OVERRIDE_SRCDIR); the module lands in
+# /lib/modules/<kernel>/extra/wlan.ko, matching the reference image.
+# TARGET_CFLAGS carries Buildroot's -g0, which keeps wlan.ko near the
+# reference 4.9M instead of ~52M with debug_info.
 
 WIREOS_WLAN_PRIMA_VERSION = 1
 WIREOS_WLAN_PRIMA_SITE = $(WIREOS_SRC)/qcom-opensource/wlan/prima
@@ -32,7 +35,8 @@ WIREOS_WLAN_PRIMA_MAKE_OPTS = \
 define WIREOS_WLAN_PRIMA_BUILD_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) \
 		$(WIREOS_WLAN_PRIMA_MAKE_OPTS) ARCH=$(KERNEL_ARCH) \
-		CC="$(TARGET_CC)" CROSS_COMPILE="$(TARGET_CROSS)"
+		CC="$(TARGET_CC)" CROSS_COMPILE="$(TARGET_CROSS)" \
+		EXTRA_CFLAGS="$(TARGET_CFLAGS)"
 endef
 
 define WIREOS_WLAN_PRIMA_INSTALL_TARGET_CMDS
