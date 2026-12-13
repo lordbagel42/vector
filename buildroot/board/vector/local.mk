@@ -7,7 +7,7 @@ LINUX_OVERRIDE_SRCDIR = $(BR2_EXTERNAL_WIREOS_PATH)/../wire-os/kernel/msm-4.9
 # so apply the global-patch kernel fixes after the rsync ourselves.
 define WIREOS_LINUX_APPLY_GLOBAL_PATCHES
 	for p in $(BR2_EXTERNAL_WIREOS_PATH)/patches/linux/*.patch; do \
-		[ -e "$$p" ] && patch -d $(LINUX_DIR) -p1 < "$$p" || exit 1; \
+		[ -e "$$p" ] && patch --forward -d $(LINUX_DIR) -p1 < "$$p" || exit 1; \
 	done
 endef
 LINUX_POST_RSYNC_HOOKS += WIREOS_LINUX_APPLY_GLOBAL_PATCHES
