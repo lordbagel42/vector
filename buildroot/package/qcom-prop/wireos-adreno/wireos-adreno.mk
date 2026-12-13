@@ -11,7 +11,7 @@ WIREOS_ADRENO_DEPENDENCIES = wireos-sfpshim host-patchelf
 define WIREOS_ADRENO_INSTALL_TARGET_CMDS
 	tar --no-same-owner -xjf $(@D)/adreno-binaries.tar -C $(TARGET_DIR)
 	rm -f $(TARGET_DIR)/usr/lib/*.la
-	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib
 endef

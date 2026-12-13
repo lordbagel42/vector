@@ -7,6 +7,7 @@ WIREOS_SFPSHIM_SITE = $(WIREOS_SRC)/poky/victor/meta-qcom-prop/recipes-hal/sfpsh
 WIREOS_SFPSHIM_SITE_METHOD = local
 
 WIREOS_SFPSHIM_DEPENDENCIES = host-patchelf
+WIREOS_SFPSHIM_INSTALL_STAGING = YES
 
 define WIREOS_SFPSHIM_BUILD_CMDS
 	$(TARGET_CC) $(TARGET_CFLAGS) -fPIC -c $(@D)/sfpshim.c -o $(@D)/sfpshim.o

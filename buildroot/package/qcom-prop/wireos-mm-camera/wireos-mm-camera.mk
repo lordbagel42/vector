@@ -14,10 +14,10 @@ WIREOS_MM_CAMERA_DEPENDENCIES = wireos-sfpshim host-patchelf
 define WIREOS_MM_CAMERA_INSTALL_TARGET_CMDS
 	tar --no-same-owner -xjf $(@D)/mm-camera-binaries.tar -C $(TARGET_DIR)
 	rm -f $(TARGET_DIR)/usr/lib/libshimcsu.so $(TARGET_DIR)/usr/lib/*.la
-	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib
-	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
 endef

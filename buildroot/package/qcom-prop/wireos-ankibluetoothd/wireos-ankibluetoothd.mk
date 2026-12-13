@@ -25,7 +25,7 @@ define WIREOS_ANKIBLUETOOTHD_INSTALL_TARGET_CMDS
 		$(TARGET_DIR)/etc/udev/rules.d/
 	chown 2904:2904 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
 	chmod 0750 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
-	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
+	READELF=$(TARGET_READELF) OBJCOPY=$(TARGET_OBJCOPY) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
 	chown 2904:2904 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
