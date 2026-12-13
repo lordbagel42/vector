@@ -1,0 +1,289 @@
+From: Amp (foundation area, WireOS Buildroot port)
+Subject: Pin systemd to 257.13 so it builds and runs on kernel 4.9
+
+Buildroot 2026.02.3 ships systemd 258.7, which needs kernel headers
+>= 5.4. Vector runs kernel 4.9 and the shipping image runs systemd
+257.8 on it, so pin systemd back to 257.13 (the version Debian trixie
+ships) and lower the header requirement to 3.15, which is 257's
+documented minimum. networkd stays gated on headers >= 5.4, matching
+257's docs; the Vector image uses connman instead.
+
+Meson options added in 258 (sysupdated, nspawn toggle, libmount) are
+dropped, the openssl/gnutls handling returns to 257's cryptolib model,
+and the efi install path reverts to the 257 layout. Host systemd gets
+ukify disabled again (257 ukify needs python-pefile, which this change
+also drops) so host tools build with the same option set as before.
+
+---
+--- a/package/systemd/Config.in
++++ b/package/systemd/Config.in
+@@ -21,7 +21,7 @@
+ 	depends on !BR2_STATIC_LIBS # kmod
+ 	depends on BR2_TOOLCHAIN_USES_GLIBC
+ 	depends on BR2_TOOLCHAIN_HAS_SSP
+-	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4
++	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_3_15
+ 	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_8
+ 	depends on BR2_HOST_GCC_AT_LEAST_8 # host-systemd
+ 	select BR2_ROOTFS_MERGED_USR
+@@ -54,11 +54,13 @@
+ 	  an elaborate transactional dependency-based service control
+ 	  logic.  It can work as a drop-in replacement for sysvinit.
+ 
+-	  Kernel versions below 5.7 ("recommended baseline") have
++	  Kernel versions below 5.4 ("recommended baseline") have
+ 	  significant gaps in functionality and are not recommended
+-	  for use with this version of systemd.
++	  for use with this version of systemd. (e.g. lack race-free
++	  process tracking by pidfd, systemd-networkd, and new mount
++	  API support).
+ 
+-	  Systemd requires a Linux kernel >= 5.4 with the following
++	  Systemd requires a Linux kernel >= 3.15 with the following
+ 	  options enabled:
+ 
+ 	  - CONFIG_DEVTMPFS
+@@ -95,7 +97,7 @@
+ 	  - bzip, lz4, xz,and/or zstd packages will add compression
+ 	    support in journal and coredump.
+ 	  - libcurl package will add support for systemd-journal-upload.
+-	  - openssl package will add support for journal sealing and
++	  - libgcrypt package will add support for journal sealing and
+ 	    DNSSEC verification in resolved.
+ 
+ 	  Notice that systemd selects the fsck wrapper from util-linux
+@@ -240,6 +242,7 @@
+ 
+ config BR2_PACKAGE_SYSTEMD_HOMED
+ 	bool "enable home daemon"
++	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_4_12 # fscrypt_key
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS # cryptsetup -> lvm2
+ 	depends on BR2_USE_MMU # cryptsetup -> lvm2
+ 	depends on !BR2_STATIC_LIBS # cryptsetup -> lvm2
+@@ -254,11 +257,11 @@
+ 
+ 	  https://www.freedesktop.org/software/systemd/man/systemd-homed.service.html
+ 
+-comment "homed support needs a toolchain w/ threads, dynamic library"
++comment "homed support needs a toolchain w/ threads, dynamic library, kernel headers >= 4.12"
+ 	depends on BR2_USE_MMU
+ 	depends on BR2_TOOLCHAIN_HAS_SYNC_4
+ 	depends on !BR2_TOOLCHAIN_HAS_THREADS || \
+-		BR2_STATIC_LIBS
++		BR2_STATIC_LIBS || !BR2_TOOLCHAIN_HEADERS_AT_LEAST_4_12
+ 
+ config BR2_PACKAGE_SYSTEMD_HOSTNAMED
+ 	bool "enable hostname daemon"
+@@ -282,8 +285,9 @@
+ 
+ config BR2_PACKAGE_SYSTEMD_IMPORTD
+ 	bool "enable import daemon"
++	depends on BR2_PACKAGE_LIBGPG_ERROR_ARCH_SUPPORTS # libgcrypt
+ 	select BR2_PACKAGE_LIBCURL
+-	select BR2_PACKAGE_OPENSSL
++	select BR2_PACKAGE_LIBGCRYPT
+ 	select BR2_PACKAGE_XZ
+ 	select BR2_PACKAGE_ZLIB
+ 	help
+@@ -332,14 +336,6 @@
+ 
+ 	  https://www.freedesktop.org/software/systemd/man/systemd-machined.service.html
+ 
+-config BR2_PACKAGE_SYSTEMD_NSPAWN
+-	bool "enable nspawn"
+-	help
+-	  systemd-nspawn is a tool to spawn a command or OS in
+-	  a lightweight container.
+-
+-	  https://www.freedesktop.org/software/systemd/man/latest/systemd-nspawn.html
+-
+ config BR2_PACKAGE_SYSTEMD_NSRESOURCED
+ 	bool "enable nsresourced"
+ 	help
+@@ -362,7 +358,8 @@
+ 
+ config BR2_PACKAGE_SYSTEMD_NETWORKD
+ 	bool "enable network manager"
+-	default y
++	default y if BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4
++	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4
+ 	help
+ 	  systemd-networkd is a system service that manages networks.
+ 	  It detects and configures network devices as they appear, as
+@@ -373,6 +370,9 @@
+ 
+ 	  https://www.freedesktop.org/software/systemd/man/systemd-networkd.html
+ 
++comment "systemd-networkd needs a toolchain with kernel headers >= 5.4"
++	depends on !BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4
++
+ config BR2_PACKAGE_SYSTEMD_OOMD
+ 	bool "enable out-of-memory killer"
+ 	help
+--- a/package/systemd/systemd.hash
++++ b/package/systemd/systemd.hash
+@@ -1,5 +1,5 @@
+ # sha256 locally computed
+-sha256  6bd311c25f00d634ae3b4544d582e27df0d4166e6ba3d403b18b3129d7f44cae  systemd-258.7.tar.gz
++sha256  1eb7d5f9ff8a426ff880a3cded9ce819613ba8003ac5ddde9eca162f14ddabe7  systemd-257.13.tar.gz
+ sha256  ac4985facb553559981f507982444d779115e3e3a4c8b7847ae956198490c1b3  LICENSE.GPL2
+ sha256  6d9bb3b7fc818a8facc4cc296060a0883fef8710d6498f86165335846e82ee9d  LICENSE.LGPL2.1
+ sha256  c9e7bf5b7c243c719b8b43c36158effb9b54c5e80abc9d82e4b2d4b2a4aa64ad  LICENSES/alg-sha1-public-domain.txt
+@@ -11,6 +11,6 @@
+ sha256  790ac93fb2859097bdda4cf08b5a4feb5e479d0cb2c74f403248241bc3e7c216  LICENSES/lookup3-public-domain.txt
+ sha256  8a6fc0879cecc0b96bf4c08159b9d733bf0f15fcf32879aec98c4ffd05424554  LICENSES/MIT-0.txt
+ sha256  b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0  LICENSES/MIT.txt
+-sha256  2a98749f6bec00dfaed86fa9c1edea871aaae4f11ee4d100b671aaf4ce353a73  LICENSES/murmurhash2-public-domain.txt
+ sha256  1a7adaa2c86cedfd6c7f5c0c7c72fd6d3e02cd0c9593f21fdb53c89bb2b130ec  LICENSES/OFL-1.1.txt
+-sha256  bce1d2e9bad517b493168b37604c5d02a7fb638b4d1b9fc730adafa06c603456  LICENSES/README.md
++sha256  768ecb25cb1e6e41672fc655571f45ba46a3f03fcbc6ab56c7a09ac5928eb37b  LICENSES/README.md
++sha256  2a98749f6bec00dfaed86fa9c1edea871aaae4f11ee4d100b671aaf4ce353a73  LICENSES/murmurhash2-public-domain.txt
+--- a/package/systemd/systemd.mk
++++ b/package/systemd/systemd.mk
+@@ -19,7 +19,7 @@
+ # - Diff sysusers.d with the previous version
+ # - Diff factory/etc/nsswitch.conf with the previous version
+ #   (details are often sprinkled around in README and manpages)
+-SYSTEMD_VERSION = 258.7
++SYSTEMD_VERSION = 257.13
+ SYSTEMD_SITE = $(call github,systemd,systemd,v$(SYSTEMD_VERSION))
+ SYSTEMD_LICENSE = \
+ 	LGPL-2.1+, \
+@@ -101,14 +101,12 @@
+ 	-Dfuzz-tests=false \
+ 	-Dinstall-tests=false \
+ 	-Dlog-message-verification=disabled \
+-	-Dsysupdated=disabled \
+ 	-Dtmpfiles=true \
+ 	-Dukify=disabled \
+ 	-Dbpf-framework=disabled \
+ 	-Dvmlinux-h=disabled \
+ 	-Dumount-path=/usr/bin/umount \
+-	-Dxenctrl=disabled \
+-	-Dlibmount=enabled
++	-Dxenctrl=disabled
+ 
+ SYSTEMD_CFLAGS = $(TARGET_CFLAGS)
+ ifeq ($(BR2_OPTIMIZE_FAST),y)
+@@ -268,6 +266,13 @@
+ SYSTEMD_CONF_OPTS += -Dlibcurl=disabled
+ endif
+ 
++ifeq ($(BR2_PACKAGE_LIBGCRYPT),y)
++SYSTEMD_DEPENDENCIES += libgcrypt
++SYSTEMD_CONF_OPTS += -Dgcrypt=enabled
++else
++SYSTEMD_CONF_OPTS += -Dgcrypt=disabled
++endif
++
+ ifeq ($(BR2_PACKAGE_P11_KIT),y)
+ SYSTEMD_DEPENDENCIES += p11-kit
+ SYSTEMD_CONF_OPTS += -Dp11kit=enabled
+@@ -561,12 +566,6 @@
+ SYSTEMD_CONF_OPTS += -Dsysupdate=disabled
+ endif
+ 
+-ifeq ($(BR2_PACKAGE_SYSTEMD_NSPAWN),y)
+-SYSTEMD_CONF_OPTS += -Dnspawn=enabled
+-else
+-SYSTEMD_CONF_OPTS += -Dnspawn=disabled
+-endif
+-
+ ifeq ($(BR2_PACKAGE_SYSTEMD_NETWORKD),y)
+ SYSTEMD_CONF_OPTS += -Dnetworkd=true
+ SYSTEMD_NETWORKD_USER = systemd-network -1 systemd-network -1 * - - - systemd Network Management
+@@ -595,11 +594,22 @@
+ 
+ ifeq ($(BR2_PACKAGE_LIBOPENSSL),y)
+ SYSTEMD_CONF_OPTS += \
++	-Dgnutls=disabled \
++	-Dopenssl=enabled \
+ 	-Ddns-over-tls=openssl \
+ 	-Ddefault-dns-over-tls=opportunistic
+ SYSTEMD_DEPENDENCIES += openssl
++else ifeq ($(BR2_PACKAGE_GNUTLS),y)
++SYSTEMD_CONF_OPTS += \
++	-Dgnutls=enabled \
++	-Dopenssl=disabled \
++	-Ddns-over-tls=gnutls \
++	-Ddefault-dns-over-tls=opportunistic
++SYSTEMD_DEPENDENCIES += gnutls
+ else
+ SYSTEMD_CONF_OPTS += \
++	-Dgnutls=disabled \
++	-Dopenssl=disabled \
+ 	-Ddns-over-tls=false \
+ 	-Ddefault-dns-over-tls=no
+ endif
+@@ -638,7 +648,7 @@
+ 
+ SYSTEMD_BOOT_EFI_ARCH = $(call qstrip,$(BR2_PACKAGE_SYSTEMD_BOOT_EFI_ARCH))
+ define SYSTEMD_INSTALL_BOOT_FILES
+-	$(INSTALL) -D -m 0644 $(@D)/buildroot-build/src/boot/systemd-boot$(SYSTEMD_BOOT_EFI_ARCH).efi \
++	$(INSTALL) -D -m 0644 $(@D)/buildroot-build/src/boot/efi/systemd-boot$(SYSTEMD_BOOT_EFI_ARCH).efi \
+ 		$(BINARIES_DIR)/efi-part/EFI/BOOT/boot$(SYSTEMD_BOOT_EFI_ARCH).efi
+ 	$(INSTALL) -D -m 0644 $(SYSTEMD_PKGDIR)/boot-files/loader.conf \
+ 		$(BINARIES_DIR)/efi-part/loader/loader.conf
+@@ -971,7 +981,7 @@
+ 	-Dinitrd=false \
+ 	-Dxdg-autostart=false \
+ 	-Dkernel-install=false \
+-	-Dukify=enabled \
++	-Dukify=disabled \
+ 	-Danalyze=false \
+ 	-Dbpf-framework=disabled \
+ 	-Dvmlinux-h=disabled \
+@@ -1003,10 +1013,7 @@
+ 	-Dopenssl=disabled \
+ 	-Dp11kit=disabled \
+ 	-Dlibfido2=disabled \
+-	-Dpcre2=disabled \
+-	-Dsysupdated=disabled \
+-	-Dnspawn=disabled \
+-	-Dlibmount=enabled
++	-Dpcre2=disabled
+ 
+ HOST_SYSTEMD_DEPENDENCIES = \
+ 	$(BR2_COREUTILS_HOST_DEPENDENCY) \
+@@ -1015,8 +1022,7 @@
+ 	host-libcap \
+ 	host-libxcrypt \
+ 	host-gperf \
+-	host-python-jinja2 \
+-	host-python-pefile
++	host-python-jinja2
+ 
+ HOST_SYSTEMD_NINJA_ENV = DESTDIR=$(HOST_DIR)
+ 
+--- a/system/Config.in
++++ b/system/Config.in
+@@ -123,24 +123,24 @@
+ 	depends on BR2_TOOLCHAIN_USES_GLIBC
+ 	depends on BR2_TOOLCHAIN_HAS_SSP
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS
+-	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4
++	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_3_15
+ 	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_8
+ 	depends on BR2_HOST_GCC_AT_LEAST_8
+ 	select BR2_PACKAGE_SYSTEMD
+ 	select BR2_PACKAGE_SKELETON_INIT_SYSTEMD if BR2_ROOTFS_SKELETON_DEFAULT
+ 
+-comment "systemd needs a glibc toolchain w/ SSP, headers >= 5.4, host and target gcc >= 8"
++comment "systemd needs a glibc toolchain w/ SSP, headers >= 3.15, host and target gcc >= 8"
+ 	depends on BR2_PACKAGE_SYSTEMD_ARCH_SUPPORTS
+ 	depends on BR2_USE_MMU
+ 	depends on !BR2_TOOLCHAIN_USES_GLIBC || \
+ 		!BR2_TOOLCHAIN_HAS_SSP || \
+-		!BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4 || \
++		!BR2_TOOLCHAIN_HEADERS_AT_LEAST_3_15 || \
+ 		!BR2_TOOLCHAIN_GCC_AT_LEAST_8 || \
+ 		!BR2_HOST_GCC_AT_LEAST_8
+ 
+-comment "systemd highly recommends Linux >= 5.7"
++comment "systemd highly recommends Linux >= 5.4"
+ 	depends on BR2_INIT_SYSTEMD
+-	depends on !BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_7
++	depends on !BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_4
+ 
+ comment "Special purpose (read help)"
+ 
