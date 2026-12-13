@@ -14,6 +14,7 @@ endef
 
 WIREOS_ANKI_ROBOT_TARGET_POST_INSTALL_TARGET_HOOKS += WIREOS_ANKI_ROBOT_TARGET_INSTALL_EXTRA
 define WIREOS_ANKI_ROBOT_TARGET_VICTOR_ALIAS
+	mkdir -p $(TARGET_DIR)/usr/lib/systemd/system
 	ln -sf anki-robot.target $(TARGET_DIR)/usr/lib/systemd/system/victor.target
 	mkdir -p $(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.wants
 	ln -sf /usr/lib/systemd/system/multi-user-done.service $(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.wants/multi-user-done.service
