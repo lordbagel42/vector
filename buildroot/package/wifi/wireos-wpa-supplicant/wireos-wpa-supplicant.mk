@@ -23,6 +23,7 @@ endef
 
 define WIREOS_WPA_SUPPLICANT_BUILD_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/wpa_supplicant \
+		CC="$(TARGET_CC)" \
 		BINDIR=/usr/sbin \
 		LIBDIR=/usr/lib \
 		EXTRA_CFLAGS="$(TARGET_CFLAGS)"
