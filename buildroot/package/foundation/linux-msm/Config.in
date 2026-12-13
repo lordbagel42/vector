@@ -1,0 +1,9 @@
+config BR2_LINUX_MSM
+	bool "linux-msm kernel (wire-os)"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Build the Vector kernel from wire-os/kernel/msm-4.9 with the
+	  layer defconfig, appending the vector DTB to the zImage.
+
+	  The wireless (Prima) module builds against this kernel in the
+	  wifi area and installs wlan.ko into the rootfs.

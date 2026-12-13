@@ -16,3 +16,22 @@ BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_EXT2_4=y
 BR2_TARGET_ROOTFS_EXT2_SIZE="800M"
 # BR2_TARGET_ROOTFS_TAR is not set
+
+# Kernel: wire-os/kernel/msm-4.9 via a local git checkout of the
+# submodule (see package/foundation/linux-msm). The layer's full
+# .config is the kernel config; the vector DTB is appended to the
+# zImage by Buildroot itself (BR2_LINUX_KERNEL_APPENDED_ZIMAGE).
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_GIT=y
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="$(WIREOS_SRC)/kernel/msm-4.9"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="buildroot-port"
+BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
+BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(WIREOS_SRC)/poky/victor/meta-qcom/recipes-kernel/linux-msm/linux-msm-4.9/apq8009-robot/defconfig"
+BR2_LINUX_KERNEL_APPENDED_ZIMAGE=y
+BR2_LINUX_KERNEL_DTS_SUPPORT=y
+BR2_LINUX_KERNEL_INTREE_DTS_NAME="qcom/apq8009-robot-anki-vector"
+
+# Images: Android boot image + OTA packaging in post-image.sh.
+BR2_PACKAGE_HOST_MKBOOTIMG=y
+BR2_PACKAGE_HOST_LIBSPARSE=y
+BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_WIREOS_PATH)/board/vector/post-image.sh"

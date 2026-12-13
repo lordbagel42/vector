@@ -1,1 +1,4 @@
 # Packages owned by the foundation area. Add one 'source' line per package.
+source "$BR2_EXTERNAL_WIREOS_PATH/package/foundation/linux-msm/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/foundation/host-mkbootimg/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/foundation/host-libsparse/Config.in"
