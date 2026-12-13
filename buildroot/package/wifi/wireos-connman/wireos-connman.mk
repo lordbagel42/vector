@@ -42,17 +42,25 @@ define WIREOS_CONNMAN_INSTALL_TARGET_CMDS_HOOK
 	$(INSTALL) -m 0755 $(@D)/client/connmanctl $(TARGET_DIR)/usr/bin/connmanctl
 
 	# WireOS bbappend: own service unit, RequiredBy=multi-user.target,
-	# with an explicit .requires symlink to /usr/lib/systemd/system.
+	# with explicit .requires symlinks under both /usr/lib and /etc
+	# (reference enabled-units.txt lists both).
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.requires
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/systemd/system/multi-user.target.requires
 	$(INSTALL) -m 0644 $(WIREOS_CONNMAN_PKGDIR)/connman.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/connman.service
 	ln -sf /usr/lib/systemd/system/connman.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.requires/connman.service
+	ln -sf /usr/lib/systemd/system/connman.service \
+		$(TARGET_DIR)/etc/systemd/system/multi-user.target.requires/connman.service
 
-	# connman-wait-online enabled via network-online.target.wants.
+	# connman-wait-online enabled via network-online.target.wants
+	# under both /usr/lib and /etc (reference lists etc).
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system/network-online.target.wants
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/systemd/system/network-online.target.wants
 	ln -sf /usr/lib/systemd/system/connman-wait-online.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/network-online.target.wants/connman-wait-online.service
+	ln -sf /usr/lib/systemd/system/connman-wait-online.service \
+		$(TARGET_DIR)/etc/systemd/system/network-online.target.wants/connman-wait-online.service
 
 	# WireOS main.conf and D-Bus policy (net user allowed).
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/connman

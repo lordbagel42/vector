@@ -21,12 +21,15 @@ define WCNSS_INSTALL_TARGET_CMDS
 
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/systemd/system/ffbm.target.wants
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.wants
 	$(INSTALL) -m 0644 $(WCNSS_PKGDIR)/wcnss_wlan.service \
 		$(TARGET_DIR)/etc/systemd/system/wcnss_wlan.service
 	ln -sf /etc/systemd/system/wcnss_wlan.service \
 		$(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/wcnss_wlan.service
 	ln -sf /etc/systemd/system/wcnss_wlan.service \
 		$(TARGET_DIR)/etc/systemd/system/ffbm.target.wants/wcnss_wlan.service
+	ln -sf /etc/systemd/system/wcnss_wlan.service \
+		$(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.wants/wcnss_wlan.service
 
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/lib/firmware/wlan/prima
 	$(INSTALL) -m 0644 $(WCNSS_CFG_DIR)/WCNSS_qcom_cfg.ini \
