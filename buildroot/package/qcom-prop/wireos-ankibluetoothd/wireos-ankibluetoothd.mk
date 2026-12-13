@@ -30,7 +30,7 @@ define WIREOS_ANKIBLUETOOTHD_INSTALL_TARGET_CMDS
 	chmod 0750 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
 	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
-		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
+		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
 	chmod 0750 $(TARGET_DIR)/usr/bin/ankibluetoothd $(TARGET_DIR)/usr/bin/viccubetool
 endef
 

@@ -19,10 +19,15 @@ define WIREOS_MM_CAMERA_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(STAGING_DIR)/usr/lib/libshimcsu.so $(TARGET_DIR)/usr/lib/libshimcsu.so
 	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
-		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib
+		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib \
+		$(TARGET_DIR)/usr/lib/libmm*.so $(TARGET_DIR)/usr/lib/libchromatix_*.so \
+		$(TARGET_DIR)/usr/lib/libC2D2.so $(TARGET_DIR)/usr/lib/libc2d30-*.so \
+		$(TARGET_DIR)/usr/lib/libgsl.so $(TARGET_DIR)/usr/lib/liboemcamera.so \
+		$(TARGET_DIR)/usr/lib/libqomx_*.so $(TARGET_DIR)/usr/lib/libsync.so.0
 	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
-		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
+		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin \
+		$(TARGET_DIR)/usr/bin/mm-qcamera-daemon $(TARGET_DIR)/usr/bin/mm-anki-camera
 endef
 
 

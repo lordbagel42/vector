@@ -13,7 +13,7 @@ define WIREOS_ADRENO_INSTALL_TARGET_CMDS
 	rm -f $(TARGET_DIR)/usr/lib/*.la
 	READELF=$(TARGET_READELF) PATCHELF=$(HOST_DIR)/bin/patchelf \
 		$(STAGING_DIR)/usr/share/sfpshim/sfpshim-patch.sh \
-		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib
+		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/lib $(TARGET_DIR)/usr/lib/libCB.so $(TARGET_DIR)/usr/lib/libOpenCL.so $(TARGET_DIR)/usr/lib/libllvm-qcom.so
 endef
 
 $(eval $(generic-package))
