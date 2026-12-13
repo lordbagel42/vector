@@ -1,45 +1,110 @@
-anki-robot.target.wants vic-anim.service
-anki-robot.target.wants vic-cloud.service
-anki-robot.target.wants vic-engine.service
-anki-robot.target.wants vic-gateway-cert.service
-anki-robot.target.wants vic-init.service
-anki-robot.target.wants vic-robot.service
-anki-robot.target.wants vic-switchboard.service
-ffbm.target.wants wcnss_wlan.service
-getty.target.wants getty@tty1.service
-local-fs.target.wants var-volatile-cache.service
-local-fs.target.wants var-volatile-lib.service
-local-fs.target.wants var-volatile-spool.service
-local-fs.target.wants var-volatile-srv.service
-multi-user.target.wants ankibluetoothd.service
-multi-user.target.wants boot-successful.service
-multi-user.target.wants btproperty.service
-multi-user.target.wants chgrp-diag.service
-multi-user.target.wants chronyd.service
-multi-user.target.wants fake-hwclock-earlyboot.service
-multi-user.target.wants fake-hwclock-tick.service
-multi-user.target.wants fake-hwclock-tick.timer
-multi-user.target.wants fake-hwclock.service
-multi-user.target.wants ip6tables.service
-multi-user.target.wants iptables.service
-multi-user.target.wants rebooter.timer
-multi-user.target.wants remote-fs.target
-multi-user.target.wants syslog-ng@default.service
-multi-user.target.wants vhostname-publish.service
-multi-user.target.wants wcnss_wlan.service
-multi-user.target.wants wired.service
-network-online.target.wants connman-wait-online.service
-sockets.target.wants anki-crash-log.socket
-sockets.target.wants fake-hwclock-cmd.socket
-sockets.target.wants fault-code.socket
-sockets.target.wants sshd.socket
-sockets.target.wants systemd-journald-audit.socket
-sockets.target.wants systemd-userdbd.socket
-sysinit.target.wants rampost.service
-sysinit.target.wants run-postinsts.service
-sysinit.target.wants systemd-network-generator.service
-sysinit.target.wants vic-bootAnim.service
-systemd-journald.service.wants systemd-journald-audit.socket
-systemd-random-seed.service.wants var-volatile-lib.service
-systemd-timesyncd.service.wants var-volatile-lib.service
-timers.target.wants logrotate.timer
+# Every enabled unit in the reference image: <dir> <target>.wants|.requires <unit>. dir is etc (/etc/systemd/system) or usr/lib (/usr/lib/systemd/system).
+etc anki-robot.target.wants vic-anim.service
+etc anki-robot.target.wants vic-cloud.service
+etc anki-robot.target.wants vic-engine.service
+etc anki-robot.target.wants vic-gateway-cert.service
+etc anki-robot.target.wants vic-init.service
+etc anki-robot.target.wants vic-robot.service
+etc anki-robot.target.wants vic-switchboard.service
+etc ffbm.target.wants wcnss_wlan.service
+etc getty.target.wants getty@tty1.service
+etc local-fs.target.wants var-volatile-cache.service
+etc local-fs.target.wants var-volatile-lib.service
+etc local-fs.target.wants var-volatile-spool.service
+etc local-fs.target.wants var-volatile-srv.service
+etc multi-user.target.requires avahi-daemon.service
+etc multi-user.target.requires connman.service
+etc multi-user.target.wants ankibluetoothd.service
+etc multi-user.target.wants boot-successful.service
+etc multi-user.target.wants btproperty.service
+etc multi-user.target.wants chgrp-diag.service
+etc multi-user.target.wants chronyd.service
+etc multi-user.target.wants fake-hwclock-earlyboot.service
+etc multi-user.target.wants fake-hwclock-tick.service
+etc multi-user.target.wants fake-hwclock-tick.timer
+etc multi-user.target.wants fake-hwclock.service
+etc multi-user.target.wants ip6tables.service
+etc multi-user.target.wants iptables.service
+etc multi-user.target.wants rebooter.timer
+etc multi-user.target.wants remote-fs.target
+etc multi-user.target.wants syslog-ng@default.service
+etc multi-user.target.wants vhostname-publish.service
+etc multi-user.target.wants wcnss_wlan.service
+etc multi-user.target.wants wired.service
+etc network-online.target.wants connman-wait-online.service
+etc sockets.target.wants anki-crash-log.socket
+etc sockets.target.wants fake-hwclock-cmd.socket
+etc sockets.target.wants fault-code.socket
+etc sockets.target.wants sshd.socket
+etc sockets.target.wants systemd-journald-audit.socket
+etc sockets.target.wants systemd-userdbd.socket
+etc sysinit.target.wants rampost.service
+etc sysinit.target.wants run-postinsts.service
+etc sysinit.target.wants systemd-network-generator.service
+etc sysinit.target.wants vic-bootAnim.service
+etc systemd-journald.service.wants systemd-journald-audit.socket
+etc systemd-random-seed.service.wants var-volatile-lib.service
+etc systemd-timesyncd.service.wants var-volatile-lib.service
+etc timers.target.wants logrotate.timer
+usr/lib ffbm.target.wants adbd.service
+usr/lib ffbm.target.wants init_post_boot.service
+usr/lib ffbm.target.wants leprop.service
+usr/lib ffbm.target.wants usb.service
+usr/lib initrd.target.wants systemd-battery-check.service
+usr/lib local-fs.target.requires mount-data.service
+usr/lib local-fs.target.wants tmp.mount
+usr/lib multi-user.target.requires connman.service
+usr/lib multi-user.target.wants adbd.service
+usr/lib multi-user.target.wants anki-audio-init.service
+usr/lib multi-user.target.wants dbus.service
+usr/lib multi-user.target.wants enable-wifi.service
+usr/lib multi-user.target.wants getty.target
+usr/lib multi-user.target.wants init_post_boot.service
+usr/lib multi-user.target.wants leprop.service
+usr/lib multi-user.target.wants logd.service
+usr/lib multi-user.target.wants mm-anki-camera.service
+usr/lib multi-user.target.wants mm-qcamera-daemon.service
+usr/lib multi-user.target.wants multi-user-done.service
+usr/lib multi-user.target.wants partition-links.service
+usr/lib multi-user.target.wants start-anki.service
+usr/lib multi-user.target.wants syslog-ng@default.service
+usr/lib multi-user.target.wants systemd-ask-password-wall.path
+usr/lib multi-user.target.wants systemd-logind.service
+usr/lib multi-user.target.wants update-engine-oneshot.service
+usr/lib multi-user.target.wants update-engine.timer
+usr/lib multi-user.target.wants usb.service
+usr/lib sockets.target.wants dbus.socket
+usr/lib sockets.target.wants systemd-creds.socket
+usr/lib sockets.target.wants systemd-hostnamed.socket
+usr/lib sockets.target.wants systemd-journald-dev-log.socket
+usr/lib sockets.target.wants systemd-journald.socket
+usr/lib sockets.target.wants systemd-udevd-control.socket
+usr/lib sockets.target.wants systemd-udevd-kernel.socket
+usr/lib sysinit.target.wants dev-hugepages.mount
+usr/lib sysinit.target.wants dev-mqueue.mount
+usr/lib sysinit.target.wants find_partitions.service
+usr/lib sysinit.target.wants irsc_util.service
+usr/lib sysinit.target.wants kmod-static-nodes.service
+usr/lib sysinit.target.wants ldconfig.service
+usr/lib sysinit.target.wants sys-fs-fuse-connections.mount
+usr/lib sysinit.target.wants sys-kernel-config.mount
+usr/lib sysinit.target.wants sys-kernel-debug.mount
+usr/lib sysinit.target.wants sys-kernel-tracing.mount
+usr/lib sysinit.target.wants systemd-ask-password-console.path
+usr/lib sysinit.target.wants systemd-hwdb-update.service
+usr/lib sysinit.target.wants systemd-journal-catalog-update.service
+usr/lib sysinit.target.wants systemd-journal-flush.service
+usr/lib sysinit.target.wants systemd-journald.service
+usr/lib sysinit.target.wants systemd-machine-id-commit.service
+usr/lib sysinit.target.wants systemd-modules-load.service
+usr/lib sysinit.target.wants systemd-random-seed.service
+usr/lib sysinit.target.wants systemd-sysctl.service
+usr/lib sysinit.target.wants systemd-sysusers.service
+usr/lib sysinit.target.wants systemd-tmpfiles-setup-dev-early.service
+usr/lib sysinit.target.wants systemd-tmpfiles-setup-dev.service
+usr/lib sysinit.target.wants systemd-tmpfiles-setup.service
+usr/lib sysinit.target.wants systemd-udev-trigger.service
+usr/lib sysinit.target.wants systemd-udevd.service
+usr/lib sysinit.target.wants systemd-update-done.service
+usr/lib sysinit.target.wants systemd-update-utmp.service
+usr/lib timers.target.wants systemd-tmpfiles-clean.timer
