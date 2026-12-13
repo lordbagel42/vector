@@ -1,1 +1,30 @@
-# Packages owned by the android area. Add one 'source' line per package.
+# Packages owned by the android area.
+
+menu "Android / Qualcomm open userspace"
+
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/liblog/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/libcutils/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libutils/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libbase/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libmincrypt/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libsync/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-safe-iop/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libunwindandroid/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libsparse/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libselinux-android/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-ext4-utils/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-system-core/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libhardware/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-system-conf/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-system-prop/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-start-scripts-find-partitions/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-start-scripts-firmware-links/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-start-scripts-userfs-reset/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-emr-cat/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-bt-property/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libbtnv/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-libbt-vendor/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-fluoride/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/wireos-securemsm-noship/Config.in"
+
+endmenu
