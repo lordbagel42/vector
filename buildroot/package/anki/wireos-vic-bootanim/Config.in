@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_BOOTANIM
+	bool "wireos-vic-bootanim"
+	help
+	  vic-bootanim from meta-anki (anki area).

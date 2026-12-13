@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_CLOUD
+	bool "wireos-vic-cloud"
+	help
+	  vic-cloud from meta-anki (anki area).

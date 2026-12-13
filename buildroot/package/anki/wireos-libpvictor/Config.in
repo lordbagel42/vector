@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_LIBPVICTOR
+	bool "wireos-libpvictor"
+	select BR2_PACKAGE_LIBATOMIC
+	help
+	  libpvictor (os-vector/libpvictor) for talking to Vector hardware.

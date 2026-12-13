@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_ANIM
+	bool "wireos-vic-anim"
+	help
+	  vic-anim from meta-anki (anki area).

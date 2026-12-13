@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_ROBOT
+	bool "wireos-vic-robot"
+	help
+	  vic-robot from meta-anki (anki area).

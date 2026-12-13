@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_WEBSERVER
+	bool "wireos-vic-webserver"
+	help
+	  vic-webserver from meta-anki (anki area).

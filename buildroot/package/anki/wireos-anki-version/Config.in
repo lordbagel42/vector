@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_ANKI_VERSION
+	bool "wireos-anki-version"
+	help
+	  /etc/os-version* and /etc/victor-compat-version (anki-version.bb).

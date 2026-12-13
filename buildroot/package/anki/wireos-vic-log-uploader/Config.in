@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_LOG_UPLOADER
+	bool "wireos-vic-log-uploader"
+	help
+	  vic-log-uploader from meta-anki (anki area).

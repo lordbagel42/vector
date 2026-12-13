@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_SWITCHBOARD
+	bool "wireos-vic-switchboard"
+	help
+	  vic-switchboard from meta-anki (anki area).

@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_INIT
+	bool "wireos-vic-init"
+	help
+	  vic-init from meta-anki (anki area).

@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_DASMGR
+	bool "wireos-vic-dasmgr"
+	help
+	  vic-dasmgr from meta-anki (anki area).

@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WIREOS_VICTOR
+	bool "wireos-victor"
+	help
+	  Victor robot software (/anki), built with build-victor.sh
+	  using the vicos-sdk Clang toolchain, like victor.bb.
+	  Needs anki/victor/EXTERNALS.

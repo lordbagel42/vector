@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_CRASHUPLOADER
+	bool "wireos-vic-crashuploader"
+	help
+	  vic-crashuploader from meta-anki (anki area).

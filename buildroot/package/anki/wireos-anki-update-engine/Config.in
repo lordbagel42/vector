@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_ANKI_UPDATE_ENGINE
+	bool "wireos-anki-update-engine"
+	help
+	  anki-update-engine from meta-anki (anki area).

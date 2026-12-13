@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_GATEWAY_CERT
+	bool "wireos-vic-gateway-cert"
+	help
+	  vic-gateway-cert from meta-anki (anki area).

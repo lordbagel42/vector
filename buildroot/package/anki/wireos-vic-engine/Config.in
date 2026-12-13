@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VIC_ENGINE
+	bool "wireos-vic-engine"
+	help
+	  vic-engine from meta-anki (anki area).
