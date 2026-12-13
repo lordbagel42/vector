@@ -19,11 +19,11 @@ WIREOS_VICTOR_LICENSE = Anki-Inc.-Proprietary
 # host-cmake satisfies it when present and is far cheaper than a download;
 # git (rev-parse --show-toplevel) and wget (SDK, Go, protoc, UPX downloads)
 # have no Buildroot host package, so they stay host prerequisites below;
-# rsync is used by install.sh but Buildroot's rsync package has no host
-# variant either, so rsync is a host prerequisite too. curl is only used
-# by ankibuild's GitHub helper, which the release build does not reach.
+# curl is only used by ankibuild's GitHub helper, which the release build
+# does not reach. (rsync is no longer needed: the install step copies with
+# cp/find instead of install.sh.)
 # Still host prerequisites (Buildroot has no host package for these):
-# bash, git, wget, rsync, curl if ankibuild's GitHub helper is reached,
+# bash, git, wget, curl if ankibuild's GitHub helper is reached,
 # coreutils (env, dirname, basename, mkdir, cp, rm, chmod, tar, gzip,
 # unzip). gcc/g++ are not needed (the SDK Clang is used). And network
 # access on first build to fetch the SDK and tools into $(BASE_DIR)/anki-deps.
@@ -118,9 +118,26 @@ define WIREOS_VICTOR_BUILD_CMDS
 		bash -c 'cd $(WIREOS_VICTOR_SITE) && CMAKE_MAKE_PROGRAM=$(HOST_DIR)/bin/ninja ./project/victor/scripts/victor_build_release.sh'
 endef
 
+# Replaces victor's install.sh, whose rsync step needs a host rsync that
+# Buildroot does not package (and foundation's host bin is not on the
+# scrubbed PATH). Same selection install.sh makes: lib/*.so*, bin/* except
+# *.full, plus all of etc/ and data/. install.sh's rsync --chmod=ug+rw is
+# reproduced with chmod after the copy; ownership is left to the
+# _PERMISSIONS table above (makedevs at rootfs-image time), like Yocto's
+# canned fs config. Directory modes end up 0755 here and are set by the
+# same table in the image.
 define WIREOS_VICTOR_INSTALL_TARGET_CMDS
-	env -i PATH=$(HOST_DIR)/bin:/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
-		bash -c 'cd $(WIREOS_VICTOR_SITE) && ./project/victor/scripts/install.sh $(WIREOS_VICTOR_SITE)/_build/vicos/Release $(TARGET_DIR)'
+	rm -rf $(TARGET_DIR)/anki
+	mkdir -p $(TARGET_DIR)/anki/bin $(TARGET_DIR)/anki/lib
+	cp -a $(WIREOS_VICTOR_SITE)/_build/vicos/Release/bin/. $(TARGET_DIR)/anki/bin/
+	find $(TARGET_DIR)/anki/bin -name '*.full' -delete
+	# install.sh copied only lib/*.so* (top level); the build tree's lib/
+	# also holds CMakeFiles/*.o/*.full intermediates that must not ship.
+	find $(WIREOS_VICTOR_SITE)/_build/vicos/Release/lib -maxdepth 1 -name '*.so*' ! -name '*.full' -exec cp -a {} $(TARGET_DIR)/anki/lib/ \;
+	cp -a $(WIREOS_VICTOR_SITE)/_build/vicos/Release/etc $(TARGET_DIR)/anki/etc
+	cp -a $(WIREOS_VICTOR_SITE)/_build/vicos/Release/data $(TARGET_DIR)/anki/data
+	find $(TARGET_DIR)/anki -type d -exec chmod u=rwX,go=rX {} +
+	find $(TARGET_DIR)/anki -type f -exec chmod u=rwX,go=rX {} +
 	# The LLVM C++ runtime ships in /usr/lib (victor.bb do_install); the
 	# binaries in /anki link against it there.
 	$(INSTALL) -D -m 0755 $(TARGET_DIR)/anki/lib/libc++.so.1 $(TARGET_DIR)/usr/lib/libc++.so.1
