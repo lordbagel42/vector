@@ -25,6 +25,7 @@ define WIREOS_AVAHI_OVERRIDES_INSTALL_TARGET_CMDS
 	ln -sf /usr/lib/systemd/system/avahi-daemon.service $(TARGET_DIR)/etc/systemd/system/multi-user.target.requires/avahi-daemon.service
 	mkdir -p $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
 	ln -sf /usr/lib/systemd/system/vhostname-publish.service $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/vhostname-publish.service
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system-preset
 	printf 'enable avahi-daemon.service\nenable vhostname-publish.service\n' > $(TARGET_DIR)/usr/lib/systemd/system-preset/98-wireos-avahi.preset
 endef
 

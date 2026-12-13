@@ -46,6 +46,7 @@ define WIREOS_VOLATILE_BINDS_INSTALL_TARGET_CMDS
 		ln -sf /usr/lib/systemd/system/$$var_lib_service $(TARGET_DIR)/etc/systemd/system/systemd-random-seed.service.wants/$$var_lib_service; \
 		ln -sf /usr/lib/systemd/system/systemd-timesyncd.service.wants/$$var_lib_service $(TARGET_DIR)/etc/systemd/system/systemd-timesyncd.service.wants/$$var_lib_service; \
 	fi
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system-preset
 	printf 'enable var-volatile-*.service\n' > $(TARGET_DIR)/usr/lib/systemd/system-preset/98-volatile-binds.preset
 endef
 

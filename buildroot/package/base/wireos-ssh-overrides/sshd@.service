@@ -1,0 +1,8 @@
+[Unit]
+Description=OpenSSH server daemon
+After=sshdgenkeys.service
+Requires=sshdgenkeys.service
+
+[Service]
+ExecStart=-/usr/sbin/sshd -i
+StandardInput=socket

@@ -21,6 +21,7 @@ define WIREOS_CHRONY_INSTALL_TARGET_CMDS
 	mkdir -p $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
 	rm -f $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/chrony.service
 	ln -sf /usr/lib/systemd/system/chronyd.service $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/chronyd.service
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system-preset
 	printf 'enable chronyd.service\n' > $(TARGET_DIR)/usr/lib/systemd/system-preset/98-chrony.preset
 endef
 
