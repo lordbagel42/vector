@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_FAULT_CODE
+	bool "fault-code (face fault codes from /run/fault_code)"
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

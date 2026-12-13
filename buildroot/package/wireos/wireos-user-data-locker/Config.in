@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WIREOS_USER_DATA_LOCKER
+	bool "user-data-locker (/data LUKS passphrase via keymaster)"
+	select BR2_PACKAGE_LIBLOG
+	select BR2_PACKAGE_LIBCUTILS
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

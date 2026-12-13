@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_REBOOTER
+	bool "rebooter (nightly maintenance reboot)"
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

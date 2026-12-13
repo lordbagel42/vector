@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_ANIMFAIL
+	bool "animfail (fallback error animation)"
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

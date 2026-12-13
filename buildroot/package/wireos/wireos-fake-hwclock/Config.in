@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_FAKE_HWCLOCK
+	bool "fake-hwclock (persist time without RTC)"
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

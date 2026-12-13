@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_PURPLPKG
+	bool "purplpkg (package manager script)"
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

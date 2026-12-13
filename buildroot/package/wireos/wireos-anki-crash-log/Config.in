@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_ANKI_CRASH_LOG
+	bool "anki-crash-log (save log tail next to crash dumps)"
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

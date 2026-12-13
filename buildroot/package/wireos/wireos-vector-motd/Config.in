@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_VECTOR_MOTD
+	bool "vector-motd (login banner)"
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

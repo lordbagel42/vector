@@ -1,0 +1,9 @@
+config BR2_PACKAGE_WIREOS_UPDATE_ENGINE
+	bool "update-engine (bootctl-anki, sysswitch, boot-successful)"
+	select BR2_PACKAGE_LIBLOG
+	select BR2_PACKAGE_LIBCUTILS
+	select BR2_PACKAGE_ZLIB
+	select BR2_PACKAGE_LIBBSD
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.

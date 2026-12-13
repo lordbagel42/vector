@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_ANKI_UPDATE_ENGINE
+	bool "anki-update-engine (OTA units wrapping /anki/bin/update-engine)"
+	select BR2_PACKAGE_BASH
+	help
+	  See the wireos area row in docs/buildroot-port/plan.md.
