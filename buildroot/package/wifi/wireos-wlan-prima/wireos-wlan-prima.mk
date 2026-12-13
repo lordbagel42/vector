@@ -16,8 +16,8 @@ WIREOS_WLAN_PRIMA_SITE_METHOD = local
 WIREOS_WLAN_PRIMA_LICENSE = BSD-3-Clause
 WIREOS_WLAN_PRIMA_LICENSE_FILES = $(WIREOS_SRC)/poky/openembedded-core/meta/files/common-licenses/BSD-3-Clause
 
-# Foundation kernel package. The variable name is defined by that area;
-# fall back to the standard Buildroot linux stamp dir layout if needed.
+# Foundation kernel: the linux-msm virtual package over Buildroot's
+# linux package. LINUX_BUILDDIR is the prepared kernel build dir.
 WIREOS_WLAN_PRIMA_KERNEL_BUILD_DIR = $(LINUX_BUILDDIR)
 WIREOS_WLAN_PRIMA_DEPENDENCIES = linux
 
