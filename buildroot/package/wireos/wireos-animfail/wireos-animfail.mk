@@ -22,7 +22,7 @@ define WIREOS_ANIMFAIL_INSTALL_TARGET_CMDS
 endef
 
 define WIREOS_ANIMFAIL_INSTALL_INIT_SYSTEMD
-	$(INSTALL) -m 0644 $(WIREOS_ANIMFAIL_UNIT_DIR)/animfail.service $(TARGET_DIR)/usr/lib/systemd/system/animfail.service
+	$(INSTALL) -D -m 0644 $(WIREOS_ANIMFAIL_UNIT_DIR)/animfail.service $(TARGET_DIR)/usr/lib/systemd/system/animfail.service
 endef
 
 $(eval $(generic-package))

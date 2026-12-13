@@ -17,7 +17,7 @@ define WIREOS_ANKI_CRASH_LOG_INSTALL_TARGET_CMDS
 endef
 
 define WIREOS_ANKI_CRASH_LOG_INSTALL_INIT_SYSTEMD
-	$(INSTALL) -m 0644 $(WIREOS_ANKI_CRASH_LOG_UNIT_DIR)/anki-crash-log.service $(TARGET_DIR)/usr/lib/systemd/system/anki-crash-log.service
+	$(INSTALL) -D -m 0644 $(WIREOS_ANKI_CRASH_LOG_UNIT_DIR)/anki-crash-log.service $(TARGET_DIR)/usr/lib/systemd/system/anki-crash-log.service
 	$(INSTALL) -m 0644 $(WIREOS_ANKI_CRASH_LOG_UNIT_DIR)/anki-crash-log.socket $(TARGET_DIR)/usr/lib/systemd/system/anki-crash-log.socket
 	$(INSTALL) -d $(TARGET_DIR)/usr/lib/systemd/system/sockets.target.wants
 	ln -sf ../anki-crash-log.socket $(TARGET_DIR)/usr/lib/systemd/system/sockets.target.wants/anki-crash-log.socket

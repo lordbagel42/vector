@@ -23,13 +23,13 @@ define WIREOS_EXTRA_CONF_INSTALL_TARGET_CMDS
 	# reference image has 0755 here (Yocto chmodded the copied btop.conf)
 	$(INSTALL) -m 0755 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/other/btop.conf $(TARGET_DIR)/etc/btop.conf
 	for f in anki-audio-init ankiinit enable-wifi logd mount-data partition-links setup-persist; do \
-		$(INSTALL) -m 0755 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/initscripts/$$f $(TARGET_DIR)/etc/initscripts/$$f; \
+		$(INSTALL) -D -m 0755 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/initscripts/$$f $(TARGET_DIR)/etc/initscripts/$$f; \
 	done
 	for f in anki-audio-init.service ankiinit.service enable-wifi.service logd.service mount-data.service partition-links.service setup-persist.service; do \
-		$(INSTALL) -m 0644 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/services/$$f $(TARGET_DIR)/usr/lib/systemd/system/$$f; \
+		$(INSTALL) -D -m 0644 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/services/$$f $(TARGET_DIR)/usr/lib/systemd/system/$$f; \
 	done
 	$(INSTALL) -m 0644 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/rsync/rsyncd-victor.conf $(TARGET_DIR)/etc/rsyncd-victor.conf
-	$(INSTALL) -m 0644 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/rsync/rsyncd.service $(TARGET_DIR)/usr/lib/systemd/system/rsyncd.service
+	$(INSTALL) -D -m 0644 $(WIREOS_EXTRA_CONF_SITE)/extra-conf/rsync/rsyncd.service $(TARGET_DIR)/usr/lib/systemd/system/rsyncd.service
 endef
 
 # Units explicitly enabled in the reference image (enabled-units.txt) and in

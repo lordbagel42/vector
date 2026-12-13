@@ -31,7 +31,7 @@ define WIREOS_UPDATE_ENGINE_INSTALL_TARGET_CMDS
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/initscripts
 	$(INSTALL) -m 0755 $(WIREOS_UPDATE_ENGINE_SITE)/boot-successful.sh $(TARGET_DIR)/etc/initscripts/boot-successful
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
-	$(INSTALL) -m 0644 $(WIREOS_UPDATE_ENGINE_SITE)/boot-successful.service $(TARGET_DIR)/etc/systemd/system/boot-successful.service
+	$(INSTALL) -D -m 0644 $(WIREOS_UPDATE_ENGINE_SITE)/boot-successful.service $(TARGET_DIR)/etc/systemd/system/boot-successful.service
 	ln -sf /etc/systemd/system/boot-successful.service $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/boot-successful.service
 endef
 
