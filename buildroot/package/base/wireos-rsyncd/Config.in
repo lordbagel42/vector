@@ -1,7 +1,0 @@
-config BR2_PACKAGE_WIREOS_RSYNCD
-	bool "wireos-rsyncd"
-	depends on BR2_PACKAGE_RSYNC
-	help
-	  WireOS rsync daemon unit (/etc/rsyncd-victor.conf) from the
-	  extra-conf recipe. The unit is installed but not enabled in
-	  the reference image.
