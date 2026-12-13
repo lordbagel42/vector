@@ -24,6 +24,7 @@ endef
 
 
 define WIREOS_MM_CAMERA_INSTALL_INIT_SYSTEMD
+	$(INSTALL) -d $(TARGET_DIR)/usr/lib/systemd/system
 	$(INSTALL) -m 0644 $(WIREOS_MM_CAMERA_PKGDIR)/files/mm-qcamera-daemon.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/
 	$(INSTALL) -m 0644 $(WIREOS_MM_CAMERA_PKGDIR)/files/mm-anki-camera.service \
