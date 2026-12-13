@@ -12,6 +12,7 @@ WIREOS_LIBPVICTOR_LICENSE = MIT
 WIREOS_LIBPVICTOR_LICENSE_FILES = LICENSE
 WIREOS_LIBPVICTOR_INSTALL_STAGING = YES
 
-WIREOS_LIBPVICTOR_DEPENDENCIES = libatomic
+# libpvictor.bb lists libatomic in RDEPENDS; on this toolchain libatomic
+# comes from gcc itself (BR2_TOOLCHAIN_HAS_LIBATOMIC), so no extra package.
 
 $(eval $(cmake-package))
