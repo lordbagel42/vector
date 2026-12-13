@@ -1,2 +1,3 @@
 config BR2_PACKAGE_WIREOS_LIBBTNV
 	bool "libbtnv (from hci_qcomm_init tree)"
+	select BR2_PACKAGE_LIBGLIB2

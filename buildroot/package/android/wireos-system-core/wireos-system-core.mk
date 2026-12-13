@@ -32,11 +32,10 @@ define WIREOS_SYSTEM_CORE_INSTALL_EXTRA_TARGET_CMDS
 endef
 
 define WIREOS_SYSTEM_CORE_POST_INSTALL_EXTRA_CMDS
-	mkdir -p $(TARGET_DIR)/usr/sbin
-	for f in adbd logd leprop-service; do if [ -f $(TARGET_DIR)/sbin/$$f ]; then mv $(TARGET_DIR)/sbin/$$f $(TARGET_DIR)/usr/sbin/$$f; fi; done
-	ln -sf /usr/sbin/adbd $(TARGET_DIR)/sbin/adbd
-	ln -sf /usr/sbin/logd $(TARGET_DIR)/sbin/logd
-	ln -sf /usr/sbin/leprop-service $(TARGET_DIR)/sbin/leprop-service
+	for f in adbd logd leprop-service; do \
+		if [ -f $(TARGET_DIR)/sbin/$$f ] && [ ! -e $(TARGET_DIR)/usr/sbin/$$f ]; then \
+			$(INSTALL) -D -m 0755 $(TARGET_DIR)/sbin/$$f $(TARGET_DIR)/usr/sbin/$$f; \
+		fi; done
 endef
 
 WIREOS_SYSTEM_CORE_POST_INSTALL_TARGET_HOOKS += WIREOS_SYSTEM_CORE_INSTALL_EXTRA_TARGET_CMDS WIREOS_SYSTEM_CORE_POST_INSTALL_EXTRA_CMDS

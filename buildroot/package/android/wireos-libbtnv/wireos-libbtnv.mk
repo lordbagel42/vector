@@ -5,7 +5,7 @@ WIREOS_LIBBTNV_LICENSE = Apache-2.0
 WIREOS_LIBBTNV_SUBDIR = .
 WIREOS_LIBBTNV_AUTORECONF = YES
 WIREOS_LIBBTNV_INSTALL_STAGING = YES
-WIREOS_LIBBTNV_DEPENDENCIES = liblog libcutils host-pkgconf
+WIREOS_LIBBTNV_DEPENDENCIES = libglib2 liblog libcutils host-pkgconf
 WIREOS_LIBBTNV_CONF_ENV = CFLAGS="$(TARGET_CFLAGS) -I$(STAGING_DIR)/usr/include -I$(WIREOS_SRC)/android_compat/common/inc" CPPFLAGS="-I$(STAGING_DIR)/usr/include -I$(WIREOS_SRC)/android_compat/common/inc"
 WIREOS_LIBBTNV_CONF_OPTS = --with-lib-path=$(STAGING_DIR)/usr/lib --enable-target=apq8009 --enable-static=no --with-sysroot=$(STAGING_DIR) --enable-rome=robot-rome --with-glib
 
