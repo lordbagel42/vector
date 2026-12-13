@@ -28,6 +28,10 @@ find "$D" -type f | while read -r f; do
 	if [ -n "$syms" ]; then
 		args=""; for s in $syms; do args="$args --clear-symbol-version $s"; done
 		# shellcheck disable=SC2086
-		$PATCHELF $args --rename-dynamic-symbols "$map" --add-needed libsfpshim.so "$f"
+		$PATCHELF $args --add-needed libsfpshim.so "$f"
+		# Separate invocation: renameDynamicSymbols + addNeeded in one run
+		# corrupt .dynstr (stale shdr from the first replaceSection). Re-reading
+		# the file between the two rewrites avoids it.
+		$PATCHELF --rename-dynamic-symbols "$map" "$f"
 	fi
 done
