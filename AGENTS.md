@@ -9,6 +9,8 @@ Read the doc that matches your task before you change anything:
 - [docs/victor.md](docs/victor.md): the robot software (`wire-os-victor`): processes, IPC, CLAD and protobuf messages, behaviors, and resources.
 - [docs/services.md](docs/services.md): the smaller WireOS components (`wired`, `vic-cloudless`, `purplpkg`, other `anki/*` programs) and the Qualcomm BSP directories.
 - [docs/robot.md](docs/robot.md): working on a live robot: SSH, ports, filesystem, logs, helper commands, and recovery.
+- [docs/debian-migration/findings.md](docs/debian-migration/findings.md): what replacing Yocto with a Debian rootfs would take, from a survey of a real WireOS image.
+- [docs/buildroot-port/plan.md](docs/buildroot-port/plan.md): the in-progress port of WireOS from Yocto to Buildroot (`buildroot/`), with area ownership and conventions. Read it before touching `buildroot/`.
 
 ## Checking out
 

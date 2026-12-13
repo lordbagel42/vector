@@ -1,0 +1,9 @@
+menu "WireOS"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/foundation/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/android/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/qcom-prop/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wireos/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/anki/Config.in"
+endmenu
