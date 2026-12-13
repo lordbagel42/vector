@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WCNSS
+	bool "wcnss"
+	help
+	  WCNSS platform firmware config and set_wcnss_mode unit
+	  for the APQ8009 Prima radio.

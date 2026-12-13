@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WIREOS_ENABLE_WIFI
+	bool "wireos-enable-wifi"
+	depends on BR2_PACKAGE_WIREOS_CONNMAN
+	help
+	  enable-wifi unit: retries `connmanctl enable wifi` until
+	  the Prima wifi technology appears.

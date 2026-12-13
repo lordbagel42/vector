@@ -1,1 +1,8 @@
-# Packages owned by the wifi area. Add one 'source' line per package.
+# Packages owned by the wifi area.
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wcnss/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wireos-wlan-prima/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wireos-wpa-supplicant/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wireos-connman/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wireos-ankiwifi/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wireos-enable-wifi/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/wifi/wireos-wipe-all-wifi-configs/Config.in"

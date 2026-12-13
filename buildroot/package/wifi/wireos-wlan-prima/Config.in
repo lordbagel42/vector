@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WIREOS_WLAN_PRIMA
+	bool "wireos-wlan-prima"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Qualcomm Prima (pronto) wlan.ko out-of-tree module, built
+	  against the foundation kernel. Installs to
+	  /lib/modules/<kernel>/extra/wlan.ko like the Yocto image.
+
+	  Built against the foundation linux-msm kernel tree
+	  (LINUX_BUILDDIR).

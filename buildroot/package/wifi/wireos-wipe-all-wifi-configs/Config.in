@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WIREOS_WIPE_ALL_WIFI_CONFIGS
+	bool "wireos-wipe-all-wifi-configs"
+	help
+	  Root-only helper (net sudoers rule) that stops connman,
+	  removes /data/lib/connman/wifi* and restarts connman.

@@ -1,0 +1,9 @@
+config BR2_PACKAGE_WIREOS_WPA_SUPPLICANT
+	bool "wireos-wpa-supplicant 2.6"
+	select BR2_PACKAGE_LIBNL
+	select BR2_PACKAGE_DBUS
+	select BR2_PACKAGE_OPENSSL
+	help
+	  wpa_supplicant 2.6 pinned to match the reference image.
+	  Newer versions break with the Prima driver (SAE), so this
+	  custom package replaces Buildroot's wpa_supplicant.

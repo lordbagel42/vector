@@ -1,0 +1,4 @@
+config BR2_PACKAGE_WIREOS_ANKIWIFI
+	bool "wireos-ankiwifi"
+	help
+	  Default connman settings installed to /var/lib/connman/settings.

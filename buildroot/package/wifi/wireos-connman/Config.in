@@ -1,0 +1,14 @@
+config BR2_PACKAGE_WIREOS_CONNMAN
+	bool "wireos-connman 1.36"
+	select BR2_PACKAGE_DBUS
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_READLINE
+	select BR2_PACKAGE_IPTABLES
+	select BR2_PACKAGE_GNUTLS
+	select BR2_PACKAGE_WIREOS_WPA_SUPPLICANT
+	help
+	  connman 1.36 pinned to match the reference image, with
+	  WireOS patches (xtables_insmod skip, WiFi tuning params,
+	  NTP off, net user D-Bus policy), connmanctl and
+	  connmand-wait-online. Newer connman breaks with the
+	  Prima driver, so this replaces Buildroot's connman.
