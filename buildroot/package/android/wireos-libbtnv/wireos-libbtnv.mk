@@ -22,9 +22,4 @@ define WIREOS_LIBBTNV_INSTALL_TARGET_CMDS
 endef
 
 
-define WIREOS_LIBBTNV_INSTALL_STAGING_LA_CMDS
-	cp -a $(@D)/.libs/libbtnv.la $(STAGING_DIR)/usr/lib/libbtnv.la
-endef
-WIREOS_LIBBTNV_POST_INSTALL_STAGING_HOOKS += WIREOS_LIBBTNV_INSTALL_STAGING_LA_CMDS
-
 $(eval $(autotools-package))
