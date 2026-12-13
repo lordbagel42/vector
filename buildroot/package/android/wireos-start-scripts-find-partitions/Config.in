@@ -1,0 +1,2 @@
+config BR2_PACKAGE_WIREOS_START_SCRIPTS_FIND_PARTITIONS
+	bool "start-scripts-find-partitions"

@@ -1,0 +1,2 @@
+config BR2_PACKAGE_WIREOS_SYSTEM_CONF
+	bool "system-conf (mdm-init sysctl, qca_cld dir)"

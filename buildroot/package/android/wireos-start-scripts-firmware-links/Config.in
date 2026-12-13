@@ -1,0 +1,2 @@
+config BR2_PACKAGE_WIREOS_START_SCRIPTS_FIRMWARE_LINKS
+	bool "start-scripts-firmware-links"

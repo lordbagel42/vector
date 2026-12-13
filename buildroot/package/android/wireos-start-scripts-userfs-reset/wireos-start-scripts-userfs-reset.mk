@@ -1,0 +1,10 @@
+WIREOS_START_SCRIPTS_USERFS_RESET_VERSION = 1.0
+WIREOS_START_SCRIPTS_USERFS_RESET_SITE = $(WIREOS_SRC)/poky/victor/meta-qcom/recipes-bsp/startup-scripts/files
+WIREOS_START_SCRIPTS_USERFS_RESET_SITE_METHOD = local
+WIREOS_START_SCRIPTS_USERFS_RESET_LICENSE = BSD-3-Clause
+
+define WIREOS_START_SCRIPTS_USERFS_RESET_INSTALL_TARGET_CMDS
+	$(INSTALL) -D -m 0750 $(@D)/userfs-reset $(TARGET_DIR)/usr/bin/userfs-reset
+endef
+
+$(eval $(generic-package))

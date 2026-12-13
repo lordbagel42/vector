@@ -1,0 +1,2 @@
+config BR2_PACKAGE_WIREOS_START_SCRIPTS_USERFS_RESET
+	bool "start-scripts-userfs-reset"
