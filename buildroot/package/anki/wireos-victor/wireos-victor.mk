@@ -11,9 +11,9 @@ WIREOS_VICTOR_LICENSE = Anki-Inc.-Proprietary
 # Victor keeps its own build (build-victor.sh + vicos-sdk Clang), exactly as
 # victor.bb did: it downloads its toolchain into the build tree, so this
 # recipe needs network on the build host and the EXTERNALS submodule.
-# Buildroot's own toolchain is not used for /anki, but the install step
-# below needs rsync on the host.
-WIREOS_VICTOR_DEPENDENCIES = host-rsync
+# Buildroot's own toolchain is not used for /anki. install.sh needs rsync
+# on the host (a Buildroot host prerequisite, not a package_build dependency
+# here since this tree has no host-rsync package enabled).
 
 # Users and groups from victor.bb. Android AIDs: anki 2901, robot 2902,
 # engine 2903, bluetooth 2904, ankinet 2905, cloud 888, camera 2907,
@@ -88,18 +88,22 @@ endef
 # The Yocto recipe ran the build with a scrubbed environment (run_victor);
 # do the same here so Buildroot's TARGET_* variables cannot leak in.
 # Dev release variant, matching the reference dev image.
+# build-victor.sh derives paths from `git rev-parse --show-toplevel`, so
+# it must run in the real submodule checkout, not Buildroot's copied
+# build dir (which has no .git and would resolve to the superproject).
+# Build in place, exactly as externalsrc did in Yocto.
 define WIREOS_VICTOR_BUILD_CMDS
-	test -d $(@D)/EXTERNALS/victor-audio-assets && \
-		test -d $(@D)/EXTERNALS/animation-assets || \
+	test -d $(WIREOS_VICTOR_SITE)/EXTERNALS/victor-audio-assets && \
+		test -d $(WIREOS_VICTOR_SITE)/EXTERNALS/animation-assets || \
 		{ echo "wireos-victor: EXTERNALS submodule missing; run: git -C wire-os/anki/victor submodule update --init EXTERNALS"; exit 1; }
 	mkdir -p $(BASE_DIR)/anki-deps
 	env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
-		bash -c 'cd $(@D) && ./project/victor/scripts/victor_build_release.sh'
+		bash -c 'cd $(WIREOS_VICTOR_SITE) && ./project/victor/scripts/victor_build_release.sh'
 endef
 
 define WIREOS_VICTOR_INSTALL_TARGET_CMDS
 	env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=$(BASE_DIR)/anki-deps \
-		bash -c 'cd $(@D) && ./project/victor/scripts/install.sh $(@D)/_build/vicos/Release $(TARGET_DIR)'
+		bash -c 'cd $(WIREOS_VICTOR_SITE) && ./project/victor/scripts/install.sh $(WIREOS_VICTOR_SITE)/_build/vicos/Release $(TARGET_DIR)'
 	# The LLVM C++ runtime ships in /usr/lib (victor.bb do_install); the
 	# binaries in /anki link against it there.
 	$(INSTALL) -D -m 0755 $(TARGET_DIR)/anki/lib/libc++.so.1 $(TARGET_DIR)/usr/lib/libc++.so.1
