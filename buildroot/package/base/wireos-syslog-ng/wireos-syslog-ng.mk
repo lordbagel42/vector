@@ -18,6 +18,9 @@ define WIREOS_SYSLOG_NG_INSTALL_TARGET_CMDS
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/var/lib/syslog-ng
 	mkdir -p $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
 	ln -sf /usr/lib/systemd/system/syslog-ng@.service $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants/syslog-ng@default.service
+	# Reference also has the vendor link under /usr/lib (relative ../).
+	mkdir -p $(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.wants
+	ln -sf ../syslog-ng@.service $(TARGET_DIR)/usr/lib/systemd/system/multi-user.target.wants/syslog-ng@default.service
 endef
 
 $(eval $(generic-package))
