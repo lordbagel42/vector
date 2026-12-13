@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WIREOS_IPTABLES
+	bool "wireos-iptables"
+	depends on BR2_PACKAGE_IPTABLES
+	help
+	  WireOS persistent iptables rules (eng ruleset) and the
+	  iptables.service / ip6tables.service units the reference
+	  image enables in multi-user.target.wants. The rules files
+	  belong to the wireos area in the plan; they are installed
+	  here because the units are base packages. If the wireos
+	  area takes them, drop them from this package.

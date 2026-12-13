@@ -1,0 +1,13 @@
+config BR2_PACKAGE_WIREOS_BASE_FILES
+	bool "wireos-base-files"
+	depends on BR2_PACKAGE_SYSTEMD
+	select BR2_PACKAGE_BUSYBOX
+	help
+	  WireOS base-files equivalents: mount points (/data, /firmware,
+	  /persist, /factory, /srv, /var/volatile, /media/ram), the
+	  /root/.config symlink, and the /var/log + /var/tmp volatile
+	  symlinks. The file contents (/etc/fstab, /etc/profile,
+	  /etc/hosts) ship in board/vector/rootfs-overlay-base, which
+	  base.config lists in BR2_ROOTFS_OVERLAY; this package creates
+	  the directories and symlinks that an overlay cannot express
+	  portably (empty mount points would otherwise be pruned).

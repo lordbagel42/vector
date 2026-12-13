@@ -1,0 +1,8 @@
+config BR2_PACKAGE_WIREOS_LOGROTATE
+	bool "wireos-logrotate"
+	depends on BR2_PACKAGE_LOGROTATE
+	help
+	  WireOS logrotate units: logrotate.service/.timer from the
+	  logrotate 3.22.0 examples (the same files Yocto installs),
+	  enabled via timers.target.wants. Buildroot's logrotate
+	  package ships no systemd units.

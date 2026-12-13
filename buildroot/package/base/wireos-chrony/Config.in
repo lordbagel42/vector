@@ -1,0 +1,8 @@
+config BR2_PACKAGE_WIREOS_CHRONY
+	bool "wireos-chrony"
+	depends on BR2_PACKAGE_CHRONY
+	help
+	  WireOS chrony naming: chronyd.service (not chrony.service),
+	  the Yocto /etc/chrony.conf, and the tmpfiles dir. The
+	  reference image enables chronyd.service in
+	  multi-user.target.wants.

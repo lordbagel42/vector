@@ -1,1 +1,11 @@
 # Packages owned by the base area. Add one 'source' line per package.
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-base-files/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-volatile-binds/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-btop/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-ssh-overrides/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-avahi-overrides/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-chrony/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-syslog-ng/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-iptables/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-logrotate/Config.in"
+source "$BR2_EXTERNAL_WIREOS_PATH/package/base/wireos-rsyncd/Config.in"

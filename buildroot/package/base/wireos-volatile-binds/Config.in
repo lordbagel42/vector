@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WIREOS_VOLATILE_BINDS
+	bool "wireos-volatile-binds"
+	depends on BR2_PACKAGE_SYSTEMD
+	help
+	  Read-only-rootfs volatile binds for /var/lib, /var/cache,
+	  /var/spool and /srv (OE volatile-binds). Installs the four
+	  var-volatile-*.service units, /sbin/mount-copybind, and the
+	  /etc/systemd/system/local-fs.target.wants symlinks the
+	  reference image has. Requires BR2_INIT_SYSTEMD_VAR_NONE so
+	  Buildroot does not also build a /var factory or overlay.

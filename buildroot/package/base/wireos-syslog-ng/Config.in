@@ -1,0 +1,7 @@
+config BR2_PACKAGE_WIREOS_SYSLOG_NG
+	bool "wireos-syslog-ng"
+	depends on BR2_PACKAGE_SYSLOG_NG
+	help
+	  WireOS syslog-ng config (the 1219-byte meta-vicos-mods
+	  syslog-ng.conf.systemd), /etc/tmpfiles.d/syslog-ng.conf,
+	  and the syslog-ng@default enable in multi-user.target.wants.

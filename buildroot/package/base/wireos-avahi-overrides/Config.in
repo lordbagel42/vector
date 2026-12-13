@@ -1,0 +1,9 @@
+config BR2_PACKAGE_WIREOS_AVAHI_OVERRIDES
+	bool "wireos-avahi-overrides"
+	depends on BR2_PACKAGE_AVAHI_DAEMON
+	help
+	  WireOS avahi files from meta-vicos-mods avahi bbappend:
+	  avahi-daemon.conf (wlan0 only, no dbus), the
+	  Requires=connman avahi-daemon.service in
+	  multi-user.target.requires, ankivector.service, and the
+	  vhostname / vhostname-publish helpers.

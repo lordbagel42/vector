@@ -1,0 +1,33 @@
+################################################################################
+#
+# wireos-base-files
+#
+################################################################################
+
+WIREOS_BASE_FILES_VERSION = 1.0
+WIREOS_BASE_FILES_SITE = $(WIREOS_SRC)/poky/victor/meta-qcom/recipes-core/base-files/base-files-3.0.14
+WIREOS_BASE_FILES_SITE_METHOD = local
+WIREOS_BASE_FILES_LICENSE = MIT
+
+# Mount points from the Yocto base-files bbappend (dirs755 append) and
+# MACHINE_MNT_POINTS for apq8009 (/firmware /persist /cache) plus the
+# userfs data dir (/data). /cache is not a mount point on the robot
+# image (no /cache in the reference listing), so it is omitted; the
+# reference has /data, /firmware, /persist and /factory.
+define WIREOS_BASE_FILES_INSTALL_TARGET_CMDS
+	$(INSTALL) -d -m 0755 \
+		$(TARGET_DIR)/data \
+		$(TARGET_DIR)/firmware \
+		$(TARGET_DIR)/persist \
+		$(TARGET_DIR)/factory \
+		$(TARGET_DIR)/srv \
+		$(TARGET_DIR)/home \
+		$(TARGET_DIR)/mnt \
+		$(TARGET_DIR)/media/ram \
+		$(TARGET_DIR)/var/volatile
+	ln -sf volatile/log $(TARGET_DIR)/var/log
+	ln -sf volatile/tmp $(TARGET_DIR)/var/tmp
+	ln -sf /data/.config $(TARGET_DIR)/root/.config
+endef
+
+$(eval $(generic-package))

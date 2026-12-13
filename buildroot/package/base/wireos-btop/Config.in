@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WIREOS_BTOP
+	bool "wireos-btop"
+	depends on BR2_TOOLCHAIN_HAS_CXX
+	depends on BR2_USE_WCHAR
+	select BR2_PACKAGE_NCURSES
+	help
+	  btop resource monitor (the reference image ships btop 1.4.6,
+	  built by Yocto from meta-openembedded). Buildroot has no btop
+	  package, so this is a small local package. C++23 is required
+	  by btop 1.4.6; the internal GCC toolchain provides it.

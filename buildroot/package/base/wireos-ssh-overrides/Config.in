@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WIREOS_SSH_OVERRIDES
+	bool "wireos-ssh-overrides"
+	depends on BR2_PACKAGE_OPENSSH_SERVER
+	help
+	  WireOS sshd material from meta-qcom openssh bbappend: fixed
+	  host keys, root authorized_keys, sshd_config and
+	  sshd_config_readonly edits, sshdgenkeys.service, and the
+	  socket-activated sshd units the reference image enables.
+	  Keys are installed from $(WIREOS_SRC) at build time and are
+	  not copied into this tree. See the bbappend for the seds.
