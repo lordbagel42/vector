@@ -1,0 +1,37 @@
+Pass the creation mode through open_patiently so glibc fortify (which errors on open() with O_CREAT but no mode argument) accepts the call. The mode only matters when creating the sysfs value file.
+diff --git a/src/libs/gpio.c b/src/libs/gpio.c
+index 0f1f69f..978d5e7 100644
+--- a/src/libs/gpio.c
++++ b/src/libs/gpio.c
+@@ -78,13 +78,20 @@ static int fork_and_exec(char *argv[]) {
+   return rc;
+ }
+ 
+-static int open_patiently(const char *pathname, int flags)
++static int open_patiently(const char *pathname, int flags, ...)
+ {
++  mode_t mode = 0644;
++  if (flags & O_CREAT) {
++    va_list ap;
++    va_start(ap, flags);
++    mode = va_arg(ap, int);
++    va_end(ap);
++  }
+   int fd = -1;
+   int retries = 10;
+   while (retries > 0) {
+     retries--;
+-    fd = open(pathname, flags);
++    fd = (flags & O_CREAT) ? open(pathname, flags, mode) : open(pathname, flags);
+     if (fd < 0 && errno == EACCES) {
+       // Sleep 100 milliseconds and try again
+       (void) usleep((useconds_t) 100000);
+@@ -176,7 +183,7 @@ int gpio_create(int gpio_number, enum Gpio_Dir direction, enum Gpio_Level initia
+    //open value fd
+    char ioname[32] = {0};
+    (void) snprintf(ioname, sizeof(ioname), "%s/value", gpio_path);
+-   gp->fd = open_patiently(ioname, O_WRONLY | O_CREAT );
++   gp->fd = open_patiently(ioname, O_WRONLY | O_CREAT, 0644);
+    if (gp->fd == -1) {
+       free(gp); gp = NULL;
+       error_return(app_IO_ERROR,
