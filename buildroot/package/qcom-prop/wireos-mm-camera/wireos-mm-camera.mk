@@ -22,9 +22,8 @@ define WIREOS_MM_CAMERA_INSTALL_TARGET_CMDS
 		$(STAGING_DIR)/usr/share/sfpshim $(TARGET_DIR)/usr/bin
 endef
 
-WIREOS_MM_CAMERA_INSTALL_INIT_SYSTEMD = YES
 
-define WIREOS_MM_CAMERA_INSTALL_INIT_SYSTEMD_CMDS
+define WIREOS_MM_CAMERA_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -m 0644 $(WIREOS_MM_CAMERA_PKGDIR)/files/mm-qcamera-daemon.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/
 	$(INSTALL) -m 0644 $(WIREOS_MM_CAMERA_PKGDIR)/files/mm-anki-camera.service \
