@@ -1,0 +1,27 @@
+From: Amp (foundation area, WireOS Buildroot port)
+Subject: glibc: require kernel 4.9 even with newer toolchain headers
+
+Vector builds its userspace against Linux 5.10 headers (systemd 257
+needs post-4.9 APIs such as TIOCGPTPEER) but runs on the 4.9 kernel.
+Pin glibc's minimum kernel to 4.9 instead of the headers version,
+the equivalent of Yocto's OLDEST_KERNEL = "4.9". Without this,
+glibc aborts at startup with "FATAL: kernel too old" on the robot.
+
+The BR2_PACKAGE_GLIBC_KERNEL_COMPAT config option already drops the
+--enable-kernel flag entirely when set, which lets glibc pick its
+own oldest supported kernel per architecture. Setting it in the
+defconfig is the supported path; this patch additionally makes the
+explicit value correct if the option is ever turned off.
+
+---
+--- a/package/glibc/glibc.mk
++++ b/package/glibc/glibc.mk
+@@ -128,7 +128,7 @@
+ GLIBC_CONF_ENV += ac_cv_prog_MAKE="$(BR2_MAKE)"
+ 
+ ifeq ($(BR2_PACKAGE_GLIBC_KERNEL_COMPAT),)
+-GLIBC_CONF_OPTS += --enable-kernel=$(call qstrip,$(BR2_TOOLCHAIN_HEADERS_AT_LEAST))
++GLIBC_CONF_OPTS += --enable-kernel=4.9
+ endif
+ 
+ # Even though we use the autotools-package infrastructure, we have to

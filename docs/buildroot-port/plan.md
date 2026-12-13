@@ -18,8 +18,8 @@ When unsure what a package must install, where, or with what owner and mode, mat
 ## Decisions already made
 
 - **Buildroot 2026.02.3** (LTS), downloaded by `buildroot/build.sh`. Changes to Buildroot itself go in `buildroot/patches-buildroot/NNNN-*.patch` (applied in order on first extract; delete `buildroot/.buildroot-*` to reapply).
-- **Toolchain:** Buildroot internal toolchain, glibc (2.42 in this release, which the current `/anki` binaries need), C++, Cortex-A7 NEON-VFPv4 hard-float, **kernel headers 4.9**.
-- **Init: systemd 257**, the version WireOS runs today. Buildroot 2026.02 ships systemd 258.7, which needs kernel 5.4+ and is hidden when headers are 4.9. The foundation area pins it back to 257.x with a Buildroot patch. Do not switch init systems.
+- **Toolchain:** Buildroot internal toolchain, glibc (2.42 in this release, which the current `/anki` binaries need), C++, Cortex-A7 NEON-VFPv4 hard-float, **kernel headers 5.10** (userspace needs post-4.9 APIs such as `TIOCGPTPEER` for systemd 257), with glibc's minimum kernel pinned to **4.9** (Yocto's `OLDEST_KERNEL`), so the image still runs on the 4.9 kernel. Keep 32-bit `time_t` (`BR2_TIME_BITS_64` off): the 4.9 kernel lacks the time64 syscalls.
+- **Init: systemd 257**, the version WireOS runs today. Buildroot 2026.02 ships systemd 258.7, which needs kernel 5.4+ at runtime (it refuses older kernels even though it becomes selectable with 5.10 headers). The foundation area pins it back to 257.x with a Buildroot patch. Do not switch init systems.
 - **Kernel:** `wire-os/kernel/msm-4.9` with the layer defconfig `wire-os/poky/victor/meta-qcom/recipes-kernel/linux-msm/linux-msm-4.9/apq8009-robot/defconfig`, `zImage` with `qcom/apq8009-robot-anki-vector.dtb` appended, packed by `mkbootimg` with the exact command line in the findings doc. No ramdisk.
 - **OTA:** reuse `wire-os/ota/Makefile` unchanged (`devsign`, then `ANKIDEV=1 make`), fed by the Buildroot boot image and ext4 rootfs. Dev builds only for now.
 - **Soft-float blobs:** reuse WireOS's `sfpshim` approach (`meta-qcom/classes/sfpshim.bbclass`, `meta-qcom-prop/recipes-hal/sfpshim/`). No armel multiarch.
