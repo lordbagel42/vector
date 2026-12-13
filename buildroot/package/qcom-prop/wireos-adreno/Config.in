@@ -1,0 +1,7 @@
+config BR2_PACKAGE_WIREOS_ADRENO
+	bool "wireos-adreno"
+	help
+	  Qualcomm Adreno / OpenCL prebuilts from prebuilt_HY11
+	  (libCB.so, libOpenCL.so, libllvm-qcom.so, a300 firmware),
+	  sfpshim-patched on install.
+	select BR2_PACKAGE_WIREOS_SFPSHIM

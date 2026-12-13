@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WIREOS_HCI_QCOMM_INIT
+	bool "wireos-hci-qcomm-init"
+	help
+	  hci_qcomm_init_49 prebuilt plus libbtnv/wcnssfilter from
+	  prebuilt_HY11, sfpshim-patched on install.
+	select BR2_PACKAGE_WIREOS_SFPSHIM

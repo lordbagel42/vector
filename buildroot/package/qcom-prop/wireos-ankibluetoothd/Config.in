@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WIREOS_ANKIBLUETOOTHD
+	bool "wireos-ankibluetoothd"
+	help
+	  Anki Bluetooth daemon prebuilt from prebuilt_HY11
+	  (ankibluetoothd, viccubetool), sfpshim-patched on install.
+	select BR2_PACKAGE_WIREOS_SFPSHIM

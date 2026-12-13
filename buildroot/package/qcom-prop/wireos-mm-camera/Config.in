@@ -1,0 +1,7 @@
+config BR2_PACKAGE_WIREOS_MM_CAMERA
+	bool "wireos-mm-camera"
+	help
+	  Qualcomm mm-camera prebuilts from prebuilt_HY11 plus the
+	  mm-qcamera-daemon and mm-anki-camera systemd services,
+	  sfpshim-patched on install.
+	select BR2_PACKAGE_WIREOS_SFPSHIM
