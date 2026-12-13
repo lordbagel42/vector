@@ -15,7 +15,7 @@ WIREOS_LIBBTNV_CONF_OPTS = --with-lib-path=$(STAGING_DIR)/usr/lib --enable-targe
 
 WIREOS_LIBBTNV_MAKE_OPTS = libbtnv.la
 define WIREOS_LIBBTNV_INSTALL_STAGING_CMDS
-	mkdir -p $(STAGING_DIR)/usr/lib && cp -a $(@D)/.libs/libbtnv.so* $(STAGING_DIR)/usr/lib/
+	cd $(@D) && ./libtool --mode=install install -m 0755 libbtnv.la $(STAGING_DIR)/usr/lib/
 endef
 define WIREOS_LIBBTNV_INSTALL_TARGET_CMDS
 	mkdir -p $(TARGET_DIR)/usr/lib && cp -a $(@D)/.libs/libbtnv.so* $(TARGET_DIR)/usr/lib/
