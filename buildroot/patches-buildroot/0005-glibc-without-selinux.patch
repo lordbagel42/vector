@@ -1,0 +1,20 @@
+From: Amp (foundation area, WireOS Buildroot port)
+Subject: glibc: pass --without-selinux so configure cannot pick up the android libselinux
+
+Buildroot's glibc.mk never passes --without-selinux, so glibc's
+configure auto-detects libselinux whenever staging already has one.
+The android area stages its own libselinux fork, which lacks
+symbols glibc expects (sidput), so a glibc rebuild after that point
+fails. Vector does not use SELinux in glibc; disable it explicitly.
+
+---
+--- a/package/glibc/glibc.mk
++++ b/package/glibc/glibc.mk
+@@ -181,6 +181,7 @@
+ 		--disable-profile \
+ 		--disable-werror \
+ 		--without-gd \
++		--without-selinux \
+ 		--with-headers=$(STAGING_DIR)/usr/include \
+ 		$(if $(BR2_aarch64)$(BR2_aarch64_be),--enable-mathvec) \
+ 		$(GLIBC_CONF_OPTS))

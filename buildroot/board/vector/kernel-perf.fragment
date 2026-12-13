@@ -1,0 +1,4 @@
+# Match the shipping kernel release (4.9.277-wrynose-perf): Yocto sets
+# LINUX_VERSION_EXTENSION=-perf for VARIANT=perf.
+CONFIG_LOCALVERSION="-perf"
+# CONFIG_LOCALVERSION_AUTO is not set
