@@ -1,0 +1,3 @@
+[submodule "wire-os"]
+	path = wire-os
+	url = https://github.com/lordbagel42/wire-os
