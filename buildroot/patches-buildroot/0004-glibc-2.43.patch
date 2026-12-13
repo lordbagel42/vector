@@ -1,0 +1,242 @@
+Follow the 2.43 bump to glibc and localedef
+
+victor built with vicos-sdk 6.1.0-r09 needs GLIBC_2.43, and the
+shipping WireOS image's libc is 2.43. Buildroot 2026.02.3 ships
+2.42-67, so bump both packages to the last 2.43 snapshot Buildroot
+master carried (2.43-45-gdae425b5, commit 42d63edf), including its
+rebased localedef patches and the new COPYINGv2/COPYING.LESSERv2
+license files. The 4.9 --enable-kernel pin from 0003 stays in place
+on top of the bumped glibc.mk.
+
+--- a/package/glibc/glibc.mk
++++ b/package/glibc/glibc.mk
+@@ -7,12 +7,12 @@
+ # Generate version string using:
+ #   git describe --match 'glibc-*' --abbrev=40 origin/release/MAJOR.MINOR/master | cut -d '-' -f 2-
+ # When updating the version, please also update localedef
+-GLIBC_VERSION = 2.42-67-g4ebd33dd77eabe8d4c45232bed4b42a31d2f9edc
++GLIBC_VERSION = 2.43-45-gdae425b554207f7c4599c7fac707ad4c08545674
+ GLIBC_SITE = https://sourceware.org/git/glibc.git
+ GLIBC_SITE_METHOD = git
+ 
+ GLIBC_LICENSE = GPL-2.0+ (programs), LGPL-2.1+, BSD-3-Clause, MIT (library)
+-GLIBC_LICENSE_FILES = COPYING COPYING.LIB LICENSES
++GLIBC_LICENSE_FILES = COPYINGv2 COPYING.LESSERv2 LICENSES
+ GLIBC_CPE_ID_VENDOR = gnu
+ 
+ # Extract the base version (e.g. 2.38) from GLIBC_VERSION in order to
+@@ -31,21 +31,30 @@
+ # Fixed by glibc-2.42-51-gcbf39c26b25801e9bc88499b4fd361ac172d4125
+ GLIBC_IGNORE_CVES += CVE-2025-15281
+ 
+-# Fixed by glibc-2.42-58-g8e863fb1c92360520704a69dc948be6bb4a17cb3
++# Fixed by glibc-2.43-16-g5c6fca0c62ce5bd6e68e259f138097756cbafd4d
+ GLIBC_IGNORE_CVES += CVE-2026-4437
+ 
+-# Fixed by glibc-2.42-59-g426378547e6ddead92f28f5558a124eb0821d2f9
++# Fixed by glibc-2.43-17-gdd9945c0ba40d2dbc9eb7c99291ba6b69bd66718
+ GLIBC_IGNORE_CVES += CVE-2026-4438
+ 
+-# Fixed by glibc-2.42-62-gf13c1bb0f97fbc12a6ba1ab5669ce561ea32b80a
++# Fixed by glibc-2.43-22-g8362e8ce10b24068bacc19552c128dd10e082fd9
+ GLIBC_IGNORE_CVES += CVE-2026-4046
+ 
+-# Fixed by glibc-2.42-66-gb4bca35ab9e76890504c4dbdd5eaf15a93514580
++# Fixed by glibc-2.43-26-g2890b35cd361df2517525bf2c5f8c63f6f0d4a20
+ GLIBC_IGNORE_CVES += CVE-2026-5928
+ 
+-# Fixed by glibc-2.42-67-g4ebd33dd77eabe8d4c45232bed4b42a31d2f9edc
++# Fixed by glibc-2.43-27-g4070d808bea1c077eb7e7d52b52b91cae98205d5
+ GLIBC_IGNORE_CVES += CVE-2026-5450
+ 
++# Fixed by glibc-2.43-42-ge64ae5a591f0604b7504df4df631857bb11cc78b
++GLIBC_IGNORE_CVES += CVE-2026-5435
++
++# Fixed by glibc-2.43-43-g3a418da6a3938756763980541e440dbdd46900fb
++GLIBC_IGNORE_CVES += CVE-2026-6238
++
++# Fixed by glibc-2.43-45-gdae425b554207f7c4599c7fac707ad4c08545674
++GLIBC_IGNORE_CVES += CVE-2026-6791
++
+ # This CVE is considered as not being security issues by
+ # upstream glibc:
+ #  https://security-tracker.debian.org/tracker/CVE-2010-4756
+--- a/package/glibc/glibc.hash
++++ b/package/glibc/glibc.hash
+@@ -1,7 +1,7 @@
+ # Locally calculated (fetched from git)
+-sha256  5c278e563779ed471a8ee8b607d29274d1c83ac91c88ea127a3c1ecdc22b14a1  glibc-2.42-67-g4ebd33dd77eabe8d4c45232bed4b42a31d2f9edc-git4.tar.gz
++sha256  647325cc2e9f2c6260f3c48d0385ac5e30cb60d2ec2e5afd649555c518c9bf60  glibc-2.43-45-gdae425b554207f7c4599c7fac707ad4c08545674-git4.tar.gz
+ 
+ # Hashes for license files
+-sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  COPYING
+-sha256  dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551  COPYING.LIB
++sha256  edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  COPYINGv2
++sha256  20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95  COPYING.LESSERv2
+ sha256  b22a69aa3f80a5201818c66cb0df0f25f9fa13cf5861b0093a058dbd12d50dce  LICENSES
+--- a/package/localedef/localedef.mk
++++ b/package/localedef/localedef.mk
+@@ -7,7 +7,7 @@
+ # Use the same VERSION and SITE as target glibc
+ # As in glibc.mk, generate version string using:
+ #   git describe --match 'glibc-*' --abbrev=40 origin/release/MAJOR.MINOR/master | cut -d '-' -f 2-
+-LOCALEDEF_VERSION = 2.42-67-g4ebd33dd77eabe8d4c45232bed4b42a31d2f9edc
++LOCALEDEF_VERSION = 2.43-45-gdae425b554207f7c4599c7fac707ad4c08545674
+ LOCALEDEF_SOURCE = glibc-$(LOCALEDEF_VERSION)$(BR_FMT_VERSION_git).tar.gz
+ LOCALEDEF_SITE = https://sourceware.org/git/glibc.git
+ LOCALEDEF_SITE_METHOD = git
+--- a/package/localedef/0001-HACK-only-build-and-install-localedef.patch
++++ b/package/localedef/0001-HACK-only-build-and-install-localedef.patch
+@@ -11,16 +11,18 @@
+ Signed-off-by: Romain Naour <romain.naour@gmail.com>
+ [yann.morin.1998@free.fr: rebase for 2.39]
+ Signed-off-by: Yann E. MORIN <yann.morin.1998@free.fr>
++[Bernd: rebase for 2.43]
++Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+ ---
+  Rules           | 14 ++++++++++----
+  locale/Makefile |  3 ---
+  2 files changed, 10 insertions(+), 7 deletions(-)
+ 
+ diff --git a/Rules b/Rules
+-index 44c041c491..156c82619b 100644
++index b07400a979..4ce2180b49 100644
+ --- a/Rules
+ +++ b/Rules
+-@@ -239,10 +239,16 @@ binaries-shared-notests = $(filter-out $(binaries-pie) $(binaries-static), \
++@@ -247,10 +247,16 @@ binaries-shared-notests = $(filter-out $(binaries-pie) $(binaries-static), \
+  				       $(binaries-all-notests))
+  
+  ifneq "$(strip $(binaries-shared-notests))" ""
+@@ -42,7 +44,7 @@
+  
+  ifneq "$(strip $(binaries-shared-tests))" ""
+ diff --git a/locale/Makefile b/locale/Makefile
+-index 9d9c1a7691..4d26032c15 100644
++index fc38c02114..c00bc085b4 100644
+ --- a/locale/Makefile
+ +++ b/locale/Makefile
+ @@ -76,7 +76,6 @@ aux = \
+--- a/package/localedef/0002-relax-dependency-on-GCC-to-4.8-and-binutils-to-2.24.patch
++++ b/package/localedef/0002-relax-dependency-on-GCC-to-4.8-and-binutils-to-2.24.patch
+@@ -30,15 +30,17 @@
+ Signed-off-by: Romain Naour <romain.naour@gmail.com>
+ [yann.morin.1998@free.fr: rebase for 2.39]
+ Signed-off-by: Yann E. MORIN <yann.morin.1998@free.fr>
++[Bernd: rebase for 2.43]
++Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+ ---
+  configure | 4 ++--
+  1 file changed, 2 insertions(+), 2 deletions(-)
+ 
+ diff --git a/configure b/configure
+-index 180e49d95b..fdb19d1d27 100755
++index 0cd2269859..1c7e42ec10 100755
+ --- a/configure
+ +++ b/configure
+-@@ -5352,7 +5352,7 @@ printf %s "checking version of $LD... " >&6; }
++@@ -5350,7 +5350,7 @@ printf %s "checking version of $LD... " >&6; }
+    ac_prog_version=`$LD --version 2>&1 | sed -n 's/^.*GNU ld.* \([0-9][0-9]*\.[0-9.]*\).*$/\1/p'`
+    case $ac_prog_version in
+      '') ac_prog_version="v. ?.??, bad"; ac_verc_fail=yes;;
+@@ -47,11 +49,11 @@
+         ac_prog_version="$ac_prog_version, ok"; ac_verc_fail=no;;
+      *) ac_prog_version="$ac_prog_version, bad"; ac_verc_fail=yes;;
+  
+-@@ -5801,7 +5801,7 @@ int
++@@ -5799,7 +5799,7 @@ int
+  main (void)
+  {
+  
+--#if !defined __GNUC__ || __GNUC__ < 12 || (__GNUC__ == 12 && __GNUC_MINOR__ < 1)
++-#if (!defined __GNUC__ || __GNUC__ < 12 || (__GNUC__ == 12 && __GNUC_MINOR__ < 1)) && (!defined __clang__ || __clang_major__ < 18)
+ +#if !defined __GNUC__ || __GNUC__ < 4 || (__GNUC__ == 4 && __GNUC_MINOR__ < 8)
+  #error insufficient compiler
+  #endif
+--- a/package/localedef/0003-HACK-keep-_ISOC23_SOURCE-undefined-to-build-localede.patch
++++ b/package/localedef/0003-HACK-keep-_ISOC23_SOURCE-undefined-to-build-localede.patch
+@@ -14,15 +14,17 @@
+ [Thomas: adapted to glibc 2.40, which required the logic to be changed
+ to _ISOC23_SOURCE]
+ Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++[Bernd: rebase for 2.43]
++Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+ ---
+  include/features.h | 2 --
+  1 file changed, 2 deletions(-)
+ 
+ diff --git a/include/features.h b/include/features.h
+-index 8515b06b36..9abd65af93 100644
++index c080ad4260..230fd2539a 100644
+ --- a/include/features.h
+ +++ b/include/features.h
+-@@ -217,9 +217,7 @@
++@@ -223,9 +223,7 @@
+  # undef  _ISOC11_SOURCE
+  # define _ISOC11_SOURCE	1
+  # undef  _ISOC23_SOURCE
+--- a/package/localedef/0004-HACK-use-TIME_-MONOTONIC-ACTIVE-THREAD_ACTIVE-withou.patch
++++ b/package/localedef/0004-HACK-use-TIME_-MONOTONIC-ACTIVE-THREAD_ACTIVE-withou.patch
+@@ -0,0 +1,62 @@
++From 34e68bbb6631320bf2b64a00467fb5e59065bd43 Mon Sep 17 00:00:00 2001
++From: Bernd Kuhls <bernd@kuhls.net>
++Date: Fri, 6 Mar 2026 20:59:28 +0100
++Subject: [PATCH] HACK: use TIME_[MONOTONIC|ACTIVE|THREAD_ACTIVE] without
++ _ISOC23_SOURCE to build localedef with glibc < 2.40
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++The Buildroot host-localdef package is built when
++BR2_GENERATE_LOCALE has a value defined.
++
++localdef is a tool from the glibc package, and is normally
++meant to be built with the glibc version it is included in.
++
++When Buildroot builds host-localedef, it will use the host glibc.
++When the host glibc version is < 2.40, the compilation fails with
++error:
++
++    ../include/time.h:545:11: error: ‘TIME_MONOTONIC’ undeclared
++     (first use in this function); did you mean ‘CLOCK_MONOTONIC’?
++    ../include/time.h:546:11: error: ‘TIME_ACTIVE’ undeclared
++     (first use in this function); did you mean ‘TIMER_ABSTIME’?
++    ../include/time.h:547:11: error: ‘TIME_THREAD_ACTIVE’ undeclared
++     (first use in this function)
++
++This error happen for example in the Buildroot Docker image
++(which is a Debian 12, glibc 2.36).
++
++This is because glibc < 2.40 does not define _ISOC23_SOURCE, which
++was added in upstream commit [1], and the previous Buildroot localedef
++package patch which also removes the _ISOC23_SOURCE definition.
++
++This patch workaround the situation by removing the condition around
++the missing definitions.
++
++[1] https://sourceware.org/git/?p=glibc.git;a=commit;h=42cc619dfbc44e263239c2de870bae11ad65810a
++
++Upstream: Not applicable
++Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
++[Julien: add extra info in commit log]
++Signed-off-by: Julien Olivain <ju.o@free.fr>
++---
++ time/time.h | 2 --
++ 1 file changed, 2 deletions(-)
++
++diff --git a/time/time.h b/time/time.h
++index ae7beccb72..0a2e8e741f 100644
++--- a/time/time.h
+++++ b/time/time.h
++@@ -67,8 +67,6 @@ typedef __pid_t pid_t;
++ #ifdef __USE_ISOC11
++ /* Time base values for timespec_get.  */
++ # define TIME_UTC 1
++-#endif
++-#if __GLIBC_USE (ISOC23)
++ # define TIME_MONOTONIC          2
++ # define TIME_ACTIVE             3
++ # define TIME_THREAD_ACTIVE      4
++-- 
++2.53.0
++
