@@ -2,7 +2,7 @@ WIREOS_ANKI_ROBOT_TARGET_SITE = $(WIREOS_SRC)/poky/victor/meta-anki/recipes/anki
 WIREOS_ANKI_ROBOT_TARGET_SITE_METHOD = local
 WIREOS_ANKI_ROBOT_TARGET_LICENSE = Anki-Inc.-Proprietary
 
-define WIREOS_ANKI_ROBOT_TARGET_INSTALL_INIT_SYSTEMD_CMDS
+define WIREOS_ANKI_ROBOT_TARGET_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(@D)/files/anki-robot.target $(TARGET_DIR)/usr/lib/systemd/system/anki-robot.target
 	$(INSTALL) -D -m 0644 $(@D)/files/multi-user-done.service $(TARGET_DIR)/usr/lib/systemd/system/multi-user-done.service
 	$(INSTALL) -D -m 0644 $(@D)/files/start-anki.service $(TARGET_DIR)/usr/lib/systemd/system/start-anki.service

@@ -2,7 +2,7 @@ WIREOS_VIC_CLOUD_SITE = $(WIREOS_SRC)/poky/victor/meta-anki/recipes/anki-robot
 WIREOS_VIC_CLOUD_SITE_METHOD = local
 WIREOS_VIC_CLOUD_LICENSE = Anki-Inc.-Proprietary
 
-define WIREOS_VIC_CLOUD_INSTALL_INIT_SYSTEMD_CMDS
+define WIREOS_VIC_CLOUD_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(@D)/files/vic-cloud.service $(TARGET_DIR)/usr/lib/systemd/system/vic-cloud.service
 endef
 

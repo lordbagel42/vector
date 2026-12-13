@@ -2,7 +2,7 @@ WIREOS_VIC_ROBOT_SITE = $(WIREOS_SRC)/poky/victor/meta-anki/recipes/anki-robot
 WIREOS_VIC_ROBOT_SITE_METHOD = local
 WIREOS_VIC_ROBOT_LICENSE = Anki-Inc.-Proprietary
 
-define WIREOS_VIC_ROBOT_INSTALL_INIT_SYSTEMD_CMDS
+define WIREOS_VIC_ROBOT_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(@D)/files/vic-robot.service $(TARGET_DIR)/usr/lib/systemd/system/vic-robot.service
 endef
 

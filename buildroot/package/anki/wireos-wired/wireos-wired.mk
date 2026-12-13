@@ -30,7 +30,7 @@ define WIREOS_WIRED_INSTALL_TARGET_CMDS
 	cp -a $(@D)/webroot $(TARGET_DIR)/etc/wired/webroot
 endef
 
-define WIREOS_WIRED_INSTALL_INIT_SYSTEMD_CMDS
+define WIREOS_WIRED_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(WIREOS_WIRED_PKGDIR)/wired.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/wired.service
 	mkdir -p $(TARGET_DIR)/etc/systemd/system/multi-user.target.wants
