@@ -20,8 +20,9 @@ endef
 define WIREOS_FAULT_CODE_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(WIREOS_FAULT_CODE_UNIT_DIR)/fault-code.service $(TARGET_DIR)/usr/lib/systemd/system/fault-code.service
 	$(INSTALL) -m 0644 $(WIREOS_FAULT_CODE_UNIT_DIR)/fault-code.socket $(TARGET_DIR)/usr/lib/systemd/system/fault-code.socket
-	$(INSTALL) -d $(TARGET_DIR)/usr/lib/systemd/system/sockets.target.wants
-	ln -sf ../fault-code.socket $(TARGET_DIR)/usr/lib/systemd/system/sockets.target.wants/fault-code.socket
+	# reference enables the socket from /etc (etc sockets.target.wants fault-code.socket)
+	$(INSTALL) -d $(TARGET_DIR)/etc/systemd/system/sockets.target.wants
+	ln -sf /usr/lib/systemd/system/fault-code.socket $(TARGET_DIR)/etc/systemd/system/sockets.target.wants/fault-code.socket
 endef
 
 $(eval $(generic-package))

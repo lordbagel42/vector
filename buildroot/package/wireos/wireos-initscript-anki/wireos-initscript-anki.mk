@@ -17,8 +17,9 @@ endef
 
 define WIREOS_INITSCRIPT_ANKI_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(WIREOS_INITSCRIPT_ANKI_SITE)/files/rampost.service $(TARGET_DIR)/usr/lib/systemd/system/rampost.service
-	$(INSTALL) -d $(TARGET_DIR)/usr/lib/systemd/system/sysinit.target.wants
-	ln -sf ../rampost.service $(TARGET_DIR)/usr/lib/systemd/system/sysinit.target.wants/rampost.service
+	# reference enables the unit from /etc (enabled-units.txt: etc sysinit.target.wants rampost.service)
+	$(INSTALL) -d $(TARGET_DIR)/etc/systemd/system/sysinit.target.wants
+	ln -sf /usr/lib/systemd/system/rampost.service $(TARGET_DIR)/etc/systemd/system/sysinit.target.wants/rampost.service
 endef
 
 $(eval $(generic-package))
