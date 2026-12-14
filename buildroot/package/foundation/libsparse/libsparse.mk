@@ -17,8 +17,8 @@ HOST_LIBSPARSE_SRCS = \
 	$(WIREOS_SRC)/system/core/libsparse/sparse_read.c
 
 define HOST_LIBSPARSE_BUILD_CMDS
-	$(HOST_CC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/libsparse -I$(WIREOS_SRC)/system/core/libsparse/include -I$(WIREOS_SRC)/system/core/include $(HOST_LIBSPARSE_SRCS) $(WIREOS_SRC)/system/core/libsparse/img2simg.c -o $(@D)/img2simg -lz
-	$(HOST_CC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/libsparse -I$(WIREOS_SRC)/system/core/libsparse/include -I$(WIREOS_SRC)/system/core/include $(HOST_LIBSPARSE_SRCS) $(WIREOS_SRC)/system/core/libsparse/simg2img.c -o $(@D)/simg2img -lz
+	$(HOSTCC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/libsparse -I$(WIREOS_SRC)/system/core/libsparse/include -I$(WIREOS_SRC)/system/core/include $(HOST_LIBSPARSE_SRCS) $(WIREOS_SRC)/system/core/libsparse/img2simg.c -o $(@D)/img2simg -lz
+	$(HOSTCC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/libsparse -I$(WIREOS_SRC)/system/core/libsparse/include -I$(WIREOS_SRC)/system/core/include $(HOST_LIBSPARSE_SRCS) $(WIREOS_SRC)/system/core/libsparse/simg2img.c -o $(@D)/simg2img -lz
 endef
 
 define HOST_LIBSPARSE_INSTALL_CMDS

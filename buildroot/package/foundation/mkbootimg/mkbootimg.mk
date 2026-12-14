@@ -11,9 +11,9 @@ HOST_MKBOOTIMG_LICENSE = Apache-2.0
 HOST_MKBOOTIMG_DEPENDENCIES = host-libsparse
 
 define HOST_MKBOOTIMG_BUILD_CMDS
-	$(HOST_CC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/include -I$(WIREOS_SRC)/system/core/mkbootimg -c $(WIREOS_SRC)/system/core/mkbootimg/mkbootimg.c -o $(@D)/mkbootimg.o
-	$(HOST_CC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/include -c $(WIREOS_SRC)/system/core/libmincrypt/sha.c -o $(@D)/sha.o
-	$(HOST_CXX) $(HOST_LDFLAGS) $(@D)/mkbootimg.o $(@D)/sha.o -o $(@D)/mkbootimg
+	$(HOSTCC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/include -I$(WIREOS_SRC)/system/core/mkbootimg -c $(WIREOS_SRC)/system/core/mkbootimg/mkbootimg.c -o $(@D)/mkbootimg.o
+	$(HOSTCC) $(HOST_CPPFLAGS) $(HOST_CFLAGS) -I$(WIREOS_SRC)/system/core/include -c $(WIREOS_SRC)/system/core/libmincrypt/sha.c -o $(@D)/sha.o
+	$(HOSTCXX) $(HOST_LDFLAGS) $(@D)/mkbootimg.o $(@D)/sha.o -o $(@D)/mkbootimg
 endef
 
 define HOST_MKBOOTIMG_INSTALL_CMDS
