@@ -12,7 +12,7 @@ KERNEL_CMDLINE="console=ttyMSM0,115200n8 loglevel=4 ro androidboot.hardware=qcom
 
 # --- boot image (unsigned; the OTA step dev-signs it) -------------------
 "$HOST_DIR/bin/mkbootimg" \
-	--kernel "$BINARIES_DIR/zImage" \
+	--kernel "$BINARIES_DIR/zImage.apq8009-robot-anki-vector" \
 	--ramdisk /dev/null \
 	--cmdline "$KERNEL_CMDLINE" \
 	--pagesize 2048 \
