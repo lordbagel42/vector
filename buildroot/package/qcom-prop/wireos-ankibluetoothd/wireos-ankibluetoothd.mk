@@ -13,7 +13,9 @@ WIREOS_ANKIBLUETOOTHD_SITE_METHOD = local
 
 WIREOS_ANKIBLUETOOTHD_DEPENDENCIES = wireos-sfpshim host-patchelf
 
-WIREOS_ANKIBLUETOOTHD_USERS = bluetooth 2904 -1 -1 -1 -1 -1
+define WIREOS_ANKIBLUETOOTHD_USERS
+	bluetooth 2904 bluetooth 2904 "*" - /bin/false anki,system Bluetooth user
+endef
 WIREOS_ANKIBLUETOOTHD_PERMISSIONS += /usr/bin/ankibluetoothd f 0750 2904 2904 - - - - -
 WIREOS_ANKIBLUETOOTHD_PERMISSIONS += /usr/bin/viccubetool f 0750 2904 2904 - - - - -
 

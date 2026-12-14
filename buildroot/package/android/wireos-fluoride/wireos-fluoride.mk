@@ -14,7 +14,7 @@ WIREOS_FLUORIDE_CFLAGS = -fno-strict-aliasing -fno-tree-vectorize -DUSE_ANDROID_
 WIREOS_FLUORIDE_LDFLAGS = -llog -Wl,--allow-multiple-definition
 WIREOS_FLUORIDE_MAKE_OPTS += LDFLAGS="$(TARGET_LDFLAGS) -Wl,--allow-multiple-definition"
 define WIREOS_FLUORIDE_USERS
-	bluetooth 2904 bluetooth 2904 * - - /misc/bluetooth /bin/false
+	bluetooth 2904 bluetooth 2904 "*" - /bin/false anki,system Bluetooth user
 endef
 
 define WIREOS_FLUORIDE_INSTALL_EXTRA_TARGET_CMDS

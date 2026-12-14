@@ -9,7 +9,7 @@ WIREOS_BT_PROPERTY_CONF_OPTS = --with-glib --disable-static
 WIREOS_BT_PROPERTY_CFLAGS = -DUSE_ANDROID_LOGGING -fno-strict-aliasing -fno-tree-vectorize
 WIREOS_BT_PROPERTY_LDFLAGS = -llog
 define WIREOS_BT_PROPERTY_USERS
-	bluetooth 2904 bluetooth 2904 * - - /misc/bluetooth /bin/false
+	bluetooth 2904 bluetooth 2904 "*" - /bin/false anki,system Bluetooth user
 endef
 
 define WIREOS_BT_PROPERTY_INSTALL_EXTRA_TARGET_CMDS

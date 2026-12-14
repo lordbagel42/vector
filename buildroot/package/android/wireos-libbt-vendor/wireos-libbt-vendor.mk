@@ -11,7 +11,7 @@ WIREOS_LIBBT_VENDOR_CONF_OPTS = --with-common-includes=$(WIREOS_SRC)/vendor/qcom
 WIREOS_LIBBT_VENDOR_CFLAGS = -DUSE_ANDROID_LOGGING -Wno-implicit-function-declaration -Wno-return-mismatch -fno-strict-aliasing -fno-tree-vectorize
 WIREOS_LIBBT_VENDOR_LDFLAGS = -llog
 define WIREOS_LIBBT_VENDOR_USERS
-	bluetooth 2904 bluetooth 2904 * - - /misc/bluetooth /bin/false
+	bluetooth 2904 bluetooth 2904 "*" - /bin/false anki,system Bluetooth user
 endef
 
 define WIREOS_LIBBT_VENDOR_INSTALL_EXTRA_TARGET_CMDS

@@ -4,7 +4,7 @@ WIREOS_EMR_CAT_SITE_METHOD = local
 WIREOS_EMR_CAT_LICENSE = Proprietary
 WIREOS_EMR_CAT_PERMISSIONS = /usr/bin/emr-cat f 2755 0 6 - - - - -
 define WIREOS_EMR_CAT_USERS
-	bluetooth 2904 bluetooth 2904 * - - /misc/bluetooth /bin/false
+	bluetooth 2904 bluetooth 2904 "*" - /bin/false anki,system Bluetooth user
 endef
 
 define WIREOS_EMR_CAT_BUILD_CMDS
