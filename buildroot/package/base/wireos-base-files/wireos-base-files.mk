@@ -26,6 +26,10 @@ define WIREOS_BASE_FILES_INSTALL_TARGET_CMDS
 		$(TARGET_DIR)/media/ram \
 		$(TARGET_DIR)/var/volatile
 	$(INSTALL) -d -m 0755 $(TARGET_DIR)/var
+	# Hidden by the /var/volatile tmpfs at runtime (tmpfiles recreates
+	# them), but makedevs follows /var/log and /var/tmp at image time.
+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/var/volatile/log
+	$(INSTALL) -d -m 1777 $(TARGET_DIR)/var/volatile/tmp
 	# The skeleton does not create /root; the overlay that also
 	# carries root/.config is applied after all packages.
 	$(INSTALL) -d -m 0700 $(TARGET_DIR)/root
