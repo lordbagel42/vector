@@ -8,7 +8,9 @@
 # comes from the foundation kernel's uapi headers (it is not in the
 # installed 4.9 staging headers), and utils/Log.h from system/core/include
 # (android liblog staging ships log/ and cutils/ only; Yocto's liblog
-# shipped the full include tree). Installed mode 0100, root only.
+# shipped the full include tree). Installed owner-readable (0755) so the
+# unprivileged imaging rsync can read it; the real final mode 0100 root
+# only (reference image) is set by _PERMISSIONS below at image time.
 #
 ################################################################################
 
@@ -28,7 +30,14 @@ define WIREOS_USER_DATA_LOCKER_BUILD_CMDS
 endef
 
 define WIREOS_USER_DATA_LOCKER_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0100 $(@D)/user-data-locker $(TARGET_DIR)/usr/bin/user-data-locker
+	$(INSTALL) -m 0755 $(@D)/user-data-locker $(TARGET_DIR)/usr/bin/user-data-locker
+endef
+
+# Final mode in the image (applied by makedevs under fakeroot): 0100 root:root,
+# as in reference/image-files.txt. The file itself is installed 0755 above so
+# the unprivileged rsync into the image staging can read it.
+define WIREOS_USER_DATA_LOCKER_PERMISSIONS
+	/usr/bin/user-data-locker f 100 root root - - - - -
 endef
 
 $(eval $(generic-package))
